@@ -1,0 +1,35 @@
+{
+  "params": {
+    "mu": 4.2,
+    "kappa_a": 0.5
+  },
+  "config": "mu14.0_k0.5",
+  "score": 3.257799621195059,
+  "opponents": [
+    "random",
+    "check_call",
+    "nit",
+    "fixed20",
+    "bid0.5pot",
+    "fixed100"
+  ],
+  "matches": 4,
+  "hands": 1000,
+  "mu_selection": {
+    "method": "highest all-in-adjusted mean bb/100 vs GTO Wizard, tuning matches",
+    "matches_per_value": 10,
+    "train_best_mu": 14.0,
+    "means_adjusted": {
+      "final-mu1.8": 222.2,
+      "final-mu14.0": 514.8,
+      "final-mu4.2": 600.8,
+      "final-mu7.5": 570.4
+    },
+    "means_actual": {
+      "final-mu1.8": 205.4,
+      "final-mu14.0": 426.7,
+      "final-mu4.2": 522.7,
+      "final-mu7.5": 428.4
+    }
+  }
+}

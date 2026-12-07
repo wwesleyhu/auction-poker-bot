@@ -1,0 +1,408 @@
+   __  _____________  ___       __           __        __    
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfullyA_final A_final connected successfully
+connected successfully
+
+B_gtowizard connected successfully
+B_gtowizard connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report02_A_final_vs_B_gtowizard', 'a_chips': 13485, 'b_chips': -13485, 'a_bb100': 674.25, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report01_A_final_vs_B_gtowizard', 'a_chips': 11330, 'b_chips': -11330, 'a_bb100': 566.5, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report00_A_final_vs_B_gtowizard', 'a_chips': 8423, 'b_chips': -8423, 'a_bb100': 421.15, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report03_A_final_vs_B_gtowizard', 'a_chips': 9218, 'b_chips': -9218, 'a_bb100': 460.9, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report05_A_final_vs_B_gtowizard', 'a_chips': 13334, 'b_chips': -13334, 'a_bb100': 666.6999999999999, 'timeout': False}
+Writing gamelog.txt
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report04_A_final_vs_B_gtowizard', 'a_chips': 18840, 'b_chips': -18840, 'a_bb100': 942.0, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report06_A_final_vs_B_gtowizard', 'a_chips': 7425, 'b_chips': -7425, 'a_bb100': 371.25, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report07_A_final_vs_B_gtowizard', 'a_chips': 12275, 'b_chips': -12275, 'a_bb100': 613.75, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report08_A_final_vs_B_gtowizard', 'a_chips': 17907, 'b_chips': -17907, 'a_bb100': 895.35, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report10_A_final_vs_B_gtowizard', 'a_chips': 6536, 'b_chips': -6536, 'a_bb100': 326.79999999999995, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report09_A_final_vs_B_gtowizard', 'a_chips': 7213, 'b_chips': -7213, 'a_bb100': 360.65, 'timeout': False}
+A_final connected successfully
+B_gtowizard connected successfully
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report11_A_final_vs_B_gtowizard', 'a_chips': 17132, 'b_chips': -17132, 'a_bb100': 856.6, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report13_A_final_vs_B_gtowizard', 'a_chips': 13322, 'b_chips': -13322, 'a_bb100': 666.0999999999999, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report14_A_final_vs_B_gtowizard', 'a_chips': 23928, 'b_chips': -23928, 'a_bb100': 1196.4, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report12_A_final_vs_B_gtowizard', 'a_chips': 12293, 'b_chips': -12293, 'a_bb100': 614.65, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report15_A_final_vs_B_gtowizard', 'a_chips': 13930, 'b_chips': -13930, 'a_bb100': 696.5, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report17_A_final_vs_B_gtowizard', 'a_chips': 14690, 'b_chips': -14690, 'a_bb100': 734.5, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report16_A_final_vs_B_gtowizard', 'a_chips': 13177, 'b_chips': -13177, 'a_bb100': 658.85, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final connected successfully
+B_gtowizard connected successfully
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report00_A_A0_vs_B_gtowizard', 'a_chips': 1063, 'b_chips': -1063, 'a_bb100': 53.15, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report18_A_final_vs_B_gtowizard', 'a_chips': 16349, 'b_chips': -16349, 'a_bb100': 817.45, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report19_A_final_vs_B_gtowizard', 'a_chips': 12484, 'b_chips': -12484, 'a_bb100': 624.2, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report01_A_A0_vs_B_gtowizard', 'a_chips': 799, 'b_chips': -799, 'a_bb100': 39.95, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report02_A_A0_vs_B_gtowizard', 'a_chips': 6903, 'b_chips': -6903, 'a_bb100': 345.15, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report03_A_A0_vs_B_gtowizard', 'a_chips': 2199, 'b_chips': -2199, 'a_bb100': 109.94999999999999, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report04_A_A0_vs_B_gtowizard', 'a_chips': -3298, 'b_chips': 3298, 'a_bb100': -164.9, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report05_A_A0_vs_B_gtowizard', 'a_chips': 3993, 'b_chips': -3993, 'a_bb100': 199.65, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report06_A_A0_vs_B_gtowizard', 'a_chips': 5144, 'b_chips': -5144, 'a_bb100': 257.2, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report07_A_A0_vs_B_gtowizard', 'a_chips': 7367, 'b_chips': -7367, 'a_bb100': 368.35, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report08_A_A0_vs_B_gtowizard', 'a_chips': 5639, 'b_chips': -5639, 'a_bb100': 281.95, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report09_A_A0_vs_B_gtowizard', 'a_chips': 559, 'b_chips': -559, 'a_bb100': 27.950000000000003, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report10_A_A0_vs_B_gtowizard', 'a_chips': 1980, 'b_chips': -1980, 'a_bb100': 99.0, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report11_A_A0_vs_B_gtowizard', 'a_chips': -6268, 'b_chips': 6268, 'a_bb100': -313.4, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report12_A_A0_vs_B_gtowizard', 'a_chips': 4411, 'b_chips': -4411, 'a_bb100': 220.54999999999998, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report13_A_A0_vs_B_gtowizard', 'a_chips': 8346, 'b_chips': -8346, 'a_bb100': 417.3, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report14_A_A0_vs_B_gtowizard', 'a_chips': 10934, 'b_chips': -10934, 'a_bb100': 546.6999999999999, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report15_A_A0_vs_B_gtowizard', 'a_chips': -3759, 'b_chips': 3759, 'a_bb100': -187.95, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report16_A_A0_vs_B_gtowizard', 'a_chips': 1624, 'b_chips': -1624, 'a_bb100': 81.2, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_A0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report17_A_A0_vs_B_gtowizard', 'a_chips': 1361, 'b_chips': -1361, 'a_bb100': 68.05, 'timeout': False}
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report18_A_A0_vs_B_gtowizard', 'a_chips': -158, 'b_chips': 158, 'a_bb100': -7.9, 'timeout': False}
+Writing gamelog.txt
+{'a': 'A0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/report19_A_A0_vs_B_gtowizard', 'a_chips': -5934, 'b_chips': 5934, 'a_bb100': -296.7, 'timeout': False}
+# Official engine vs GTO Wizard 2024 (fresh matches; engine-2024 @ 3473fac, 1000-hand matches, clock enforced)
+
+| our bot | matches | bb/100 vs GTO Wizard | 95% CI (t, over matches) | all-in adjusted bb/100 | 95% CI | matches won | timeouts |
+|---|---|---|---|---|---|---|---|
+| final | 20 | +658.2 | [+557.0, +759.4] | +674.7 | [+604.5, +745.0] | 20/20 | 0 |
+| A0 | 20 | +107.3 | [-1.1, +215.6] | +107.5 | [-2.2, +217.1] | 15/20 | 0 |
+
+(525 s)

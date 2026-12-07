@@ -1,0 +1,412 @@
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu1.8 connected successfully
+A_final-mu1.8 connected successfully
+A_final-mu1.8 connected successfully
+B_gtowizard connected successfullyB_gtowizardB_gtowizard
+  connected successfully
+connected successfully
+Writing gamelog.txt
+{'a': 'final-mu1.8', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune02_A_final-mu1.8_vs_B_gtowizard', 'a_chips': 3456, 'b_chips': -3456, 'a_bb100': 172.8, 'timeout': False}
+Writing gamelog.txt
+{'a': 'final-mu1.8', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune01_A_final-mu1.8_vs_B_gtowizard', 'a_chips': 2628, 'b_chips': -2628, 'a_bb100': 131.4, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+Writing gamelog.txt
+{'a': 'final-mu1.8', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune00_A_final-mu1.8_vs_B_gtowizard', 'a_chips': -515, 'b_chips': 515, 'a_bb100': -25.75, 'timeout': False}
+A_final-mu1.8 connected successfully
+A_final-mu1.8 connected successfully
+B_gtowizard connected successfully
+B_gtowizard connected successfully
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu1.8 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu1.8', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune04_A_final-mu1.8_vs_B_gtowizard', 'a_chips': -7184, 'b_chips': 7184, 'a_bb100': -359.2, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu1.8 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu1.8', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune05_A_final-mu1.8_vs_B_gtowizard', 'a_chips': 4294, 'b_chips': -4294, 'a_bb100': 214.7, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+Writing gamelog.txt
+{'a': 'final-mu1.8', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune03_A_final-mu1.8_vs_B_gtowizard', 'a_chips': 7944, 'b_chips': -7944, 'a_bb100': 397.2, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu1.8 connected successfully
+B_gtowizard connected successfully
+A_final-mu1.8 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu1.8', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune06_A_final-mu1.8_vs_B_gtowizard', 'a_chips': 6860, 'b_chips': -6860, 'a_bb100': 343.0, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+Writing gamelog.txt
+{'a': 'final-mu1.8', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune07_A_final-mu1.8_vs_B_gtowizard', 'a_chips': 4061, 'b_chips': -4061, 'a_bb100': 203.05, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu4.2 connected successfully
+A_final-mu1.8 connected successfully
+B_gtowizard connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu1.8', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune08_A_final-mu1.8_vs_B_gtowizard', 'a_chips': 8575, 'b_chips': -8575, 'a_bb100': 428.74999999999994, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu4.2 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu4.2', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune01_A_final-mu4.2_vs_B_gtowizard', 'a_chips': 9981, 'b_chips': -9981, 'a_bb100': 499.05, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+Writing gamelog.txt
+{'a': 'final-mu4.2', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune00_A_final-mu4.2_vs_B_gtowizard', 'a_chips': 13478, 'b_chips': -13478, 'a_bb100': 673.9, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu4.2 connected successfully
+A_final-mu4.2 connected successfully
+B_gtowizard connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu1.8', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune09_A_final-mu1.8_vs_B_gtowizard', 'a_chips': 10967, 'b_chips': -10967, 'a_bb100': 548.35, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu4.2 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu4.2', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune02_A_final-mu4.2_vs_B_gtowizard', 'a_chips': 13697, 'b_chips': -13697, 'a_bb100': 684.8499999999999, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+Writing gamelog.txt
+{'a': 'final-mu4.2', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune03_A_final-mu4.2_vs_B_gtowizard', 'a_chips': 9717, 'b_chips': -9717, 'a_bb100': 485.85, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu4.2 connected successfully
+A_final-mu4.2 connected successfully
+B_gtowizard connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu4.2', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune04_A_final-mu4.2_vs_B_gtowizard', 'a_chips': 13214, 'b_chips': -13214, 'a_bb100': 660.7, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu4.2 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu4.2', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune05_A_final-mu4.2_vs_B_gtowizard', 'a_chips': 5258, 'b_chips': -5258, 'a_bb100': 262.9, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+Writing gamelog.txt
+{'a': 'final-mu4.2', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune06_A_final-mu4.2_vs_B_gtowizard', 'a_chips': 10942, 'b_chips': -10942, 'a_bb100': 547.1, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu4.2 connected successfully
+B_gtowizard connected successfully
+A_final-mu4.2 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu4.2', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune07_A_final-mu4.2_vs_B_gtowizard', 'a_chips': 9807, 'b_chips': -9807, 'a_bb100': 490.35, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu7.5 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu4.2', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune09_A_final-mu4.2_vs_B_gtowizard', 'a_chips': 4460, 'b_chips': -4460, 'a_bb100': 223.0, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu7.5 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu4.2', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune08_A_final-mu4.2_vs_B_gtowizard', 'a_chips': 13992, 'b_chips': -13992, 'a_bb100': 699.6, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu7.5 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu7.5', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune00_A_final-mu7.5_vs_B_gtowizard', 'a_chips': 6954, 'b_chips': -6954, 'a_bb100': 347.7, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu7.5 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu7.5', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune01_A_final-mu7.5_vs_B_gtowizard', 'a_chips': 15884, 'b_chips': -15884, 'a_bb100': 794.2, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu7.5 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu7.5', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune02_A_final-mu7.5_vs_B_gtowizard', 'a_chips': 2968, 'b_chips': -2968, 'a_bb100': 148.4, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu7.5 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu7.5', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune03_A_final-mu7.5_vs_B_gtowizard', 'a_chips': 10361, 'b_chips': -10361, 'a_bb100': 518.0500000000001, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu7.5 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu7.5', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune04_A_final-mu7.5_vs_B_gtowizard', 'a_chips': 5231, 'b_chips': -5231, 'a_bb100': 261.55, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu7.5 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu7.5', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune05_A_final-mu7.5_vs_B_gtowizard', 'a_chips': 9908, 'b_chips': -9908, 'a_bb100': 495.4, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu7.5 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu7.5', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune06_A_final-mu7.5_vs_B_gtowizard', 'a_chips': 7548, 'b_chips': -7548, 'a_bb100': 377.4, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu7.5 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu7.5', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune07_A_final-mu7.5_vs_B_gtowizard', 'a_chips': 7236, 'b_chips': -7236, 'a_bb100': 361.8, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu14.0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu7.5', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune08_A_final-mu7.5_vs_B_gtowizard', 'a_chips': 13667, 'b_chips': -13667, 'a_bb100': 683.35, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu14.0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu7.5', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune09_A_final-mu7.5_vs_B_gtowizard', 'a_chips': 5918, 'b_chips': -5918, 'a_bb100': 295.90000000000003, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu14.0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu14.0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune00_A_final-mu14.0_vs_B_gtowizard', 'a_chips': 4436, 'b_chips': -4436, 'a_bb100': 221.8, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu14.0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu14.0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune01_A_final-mu14.0_vs_B_gtowizard', 'a_chips': 4996, 'b_chips': -4996, 'a_bb100': 249.8, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu14.0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu14.0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune02_A_final-mu14.0_vs_B_gtowizard', 'a_chips': 9454, 'b_chips': -9454, 'a_bb100': 472.70000000000005, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu14.0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu14.0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune03_A_final-mu14.0_vs_B_gtowizard', 'a_chips': 8757, 'b_chips': -8757, 'a_bb100': 437.84999999999997, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu14.0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu14.0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune04_A_final-mu14.0_vs_B_gtowizard', 'a_chips': 4580, 'b_chips': -4580, 'a_bb100': 229.0, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu14.0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu14.0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune05_A_final-mu14.0_vs_B_gtowizard', 'a_chips': 15820, 'b_chips': -15820, 'a_bb100': 791.0, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu14.0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu14.0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune06_A_final-mu14.0_vs_B_gtowizard', 'a_chips': 10826, 'b_chips': -10826, 'a_bb100': 541.3000000000001, 'timeout': False}
+   __  _____________  ___       __           __        __    
+  /  |/  /  _/_  __/ / _ \___  / /_____ ____/ /  ___  / /____
+ / /|_/ // /  / /   / ___/ _ \/  '_/ -_) __/ _ \/ _ \/ __(_-<
+/_/  /_/___/ /_/   /_/   \___/_/\_\\__/_/ /_.__/\___/\__/___/
+
+Starting the Pokerbots engine...
+A_final-mu14.0 connected successfully
+B_gtowizard connected successfully
+Writing gamelog.txt
+{'a': 'final-mu14.0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune07_A_final-mu14.0_vs_B_gtowizard', 'a_chips': 5931, 'b_chips': -5931, 'a_bb100': 296.55, 'timeout': False}
+Writing gamelog.txt
+{'a': 'final-mu14.0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune08_A_final-mu14.0_vs_B_gtowizard', 'a_chips': 4857, 'b_chips': -4857, 'a_bb100': 242.85000000000002, 'timeout': False}
+Writing gamelog.txt
+{'a': 'final-mu14.0', 'b': 'gtowizard', 'rounds': 1000, 'dir': 'results/raw/official/tune09_A_final-mu14.0_vs_B_gtowizard', 'a_chips': 15679, 'b_chips': -15679, 'a_bb100': 783.95, 'timeout': False}
+# mu selection vs GTO Wizard 2024 (tuning matches; engine-2024 @ 3473fac, 1000-hand matches, clock enforced)
+
+| our bot | matches | bb/100 vs GTO Wizard | 95% CI (t, over matches) | all-in adjusted bb/100 | 95% CI | matches won | timeouts |
+|---|---|---|---|---|---|---|---|
+| final-mu1.8 | 10 | +205.4 | [+20.4, +390.5] | +222.2 | [+52.4, +392.0] | 8/10 | 0 |
+| final-mu4.2 | 10 | +522.7 | [+401.1, +644.4] | +600.8 | [+517.8, +683.7] | 10/10 | 0 |
+| final-mu7.5 | 10 | +428.4 | [+287.6, +569.2] | +570.4 | [+403.0, +737.7] | 10/10 | 0 |
+| final-mu14.0 | 10 | +426.7 | [+268.7, +584.6] | +514.8 | [+386.7, +642.9] | 10/10 | 0 |
+
+Selected: final-mu4.2. Written to src/apbot/data/tuned_params.json.
+
+(560 s)

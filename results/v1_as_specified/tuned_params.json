@@ -1,0 +1,18 @@
+{
+  "params": {
+    "mu": 4.2,
+    "kappa_a": 0.5
+  },
+  "config": "mu4.2_k0.5",
+  "score": 2.2,
+  "opponents": [
+    "random",
+    "check_call",
+    "nit",
+    "fixed20",
+    "bid0.5pot"
+  ],
+  "matches": 4,
+  "hands": 1000,
+  "note": "mu grid 1.0-4.2 x kappa_a {0, 0.5}, A7, SE-scaled objective; best at the grid edge, driven by fixed20 alone"
+}

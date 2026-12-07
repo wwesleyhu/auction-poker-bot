@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
+
+# Reference repos cloned by scripts/fetch_references.sh (read them, don't vendor them)
+external/
+
+# Raw per-game logs: keep figures + summary CSVs, skip the dumps. Official match folders also hold a
+# copy of the engine (no license), so only their gamelog.txt files are kept, in official_gamelogs.tar.gz.
+results/raw/
+results/*/raw_official/
+results/*/ablation_hands.csv.gz
+results/**/official_*_replay.csv

@@ -1,0 +1,286 @@
+# apbot: an Auction Hold'em pokerbot
+
+[![ci](https://github.com/wwesleyhu/auction-poker-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/wwesleyhu/auction-poker-bot/actions/workflows/ci.yml)
+
+A bot for **MIT Pokerbots 2024 Auction Hold'em**, heads-up no-limit hold'em in which both players
+submit sealed bids for a third hole card right after the flop. The rules are fully public (the
+[official engine](https://github.com/mitpokerbots/engine-2024)), so every result here can be
+reproduced and checked.
+
+**In short.** The bot uses simulation to estimate what the extra card is worth. During each match it
+learns how its opponent bids, bets and folds, and it picks the bids and bet sizes with the highest
+expected chips against that opponent. On the official engine it beats GTO Wizard AI's open-source
+entry to the 2024 event by **658 big blinds per 100 hands**, winning all 20 fresh matches.
+That rate, bb/100, is chips won per hand in units of the 2-chip big blind, times 100. Each match is
+1000 hands. The win comes from exploiting that opponent, not from playing near-optimally; see
+[Limitations](#limitations).
+
+**Results**
+
+| Opponent | Our bot | Result |
+|---|---|---|
+| [GTO Wizard AI's open-source 2024 bot](https://github.com/gtowizard-ai/mitpoker-2024) (the event sponsor's entry, a depth-limited subgame solver), official engine | **+658 bb/100** | 95% CI [+557, +759]; all-in adjusted +675 [+605, +745]; 20 fresh 1000-hand matches, **20 of 20 won**; 0 timeouts |
+| 6 held-out rule-based bots (not used for tuning) | +3823 bb/100 | 95% CI [+3748, +3897]; 8 duplicate 1000-hand matches per bot; 0 illegal actions |
+
+The first full version lost to GTO Wizard (−250 bb/100 [−396, −103]). A full-information diagnosis
+of those games ([docs/gtowizard-diagnostics.md](docs/gtowizard-diagnostics.md)) traced the loss to one
+sizing rule and two defects in the fold model. Fixing them is what the [section below](#what-didnt-work)
+is about.
+
+![Ablation ladder](results/ablation.png)
+
+## The game
+
+Each hand is heads-up no-limit hold'em with 400-chip stacks and 1/2 blinds. A match is 1000 hands,
+and each bot gets 30 seconds of thinking time for the whole match. After the flop, both players bid
+for a third hole card. The higher bid wins the card and pays the *loser's* bid into the pot. On a
+tie, both players get a card and both pay. Full rules, with line references to the official engine,
+are in [RULES.md](RULES.md).
+
+## The approach
+
+The strategy is specified in [docs/auction-pokerbot-strategy-tdd.md](docs/auction-pokerbot-strategy-tdd.md).
+Appendix A of that document lists every place the code departs from it, with the reason.
+
+- **Value of the card.** Monte Carlo equity gives three numbers: our equity if we win the card
+  ($e_W$), if we lose it ($e_L$), and if we tie ($e_T$). All three are scored on the same samples
+  (common random numbers). Setting "win at price $b$" equal to "lose, and the opponent pays $b$"
+  gives the break-even bid
+  $b^\* = P\,\Delta/(1-\Delta)$, where $\Delta = e_W - e_L$ and $P$ is the pot.
+- **Bidding your value is not optimal here, unlike in a textbook second-price auction.** A losing bid
+  sets the winner's price, and that payment goes into a pot we still have equity in. So against a
+  learned distribution of the opponent's bids, the best response bids *just under* an overbidder
+  to raise the price it pays. This was the largest single gain in the ablation (below).
+- **Bet sizing.** Each candidate size (0.33, 0.66, 1× pot, all-in) is scored as
+  $f P + (1-f)\,[e_c (P + 2B) - B]$. $f$ is the opponent's learned fold rate for that size, and
+  $e_c$ is our equity against the hands that continue.
+- **Opponent model.**
+  - Ranges over all 1326 starting hands are updated by Bayes' rule from the opponent's actions and bids.
+  - Action frequencies use Beta–Binomial estimates that decay over time.
+  - Fold rates are learned per size bucket and per tercile of the opponent's revealed bid. The tercile split is used only when a G-test says the bid actually predicts folds.
+  - The opponent's bid distribution uses a Kaplan–Meier estimator.
+- **Exploits** are blended in with a weight λ that grows with evidence and with chips already won
+  (after Ganzfried & Sandholm's safe exploitation). A two-window z-test detects strategy changes.
+- **Clock.** Rollout budgets scale with the time left per hand, with a feedback controller on
+  measured time. Preflop decisions are table lookups.
+
+## Results
+
+### Ablation: what each component adds (local engine)
+
+Each row adds one component. Parameters were tuned on 6 TRAIN opponents and are reported separately
+on 6 HELDOUT opponents. "Step gain" is a row minus the row above it, paired by seed: both rows play
+identical decks, so card luck cancels in the difference. Full table: [results/ablation.md](results/ablation.md).
+
+| Row | Component | Step gain, train (bb/100) | Step gain, held-out (bb/100) |
+|---|---|---|---|
+| A1 | Auction bonus in preflop hand values | +19 [−3, +40] | +2 [−15, +19] |
+| A2 | Bayesian range update and fold rates conditioned on the opponent's bid | −34 [−69, +1] | −12 [−34, +10] |
+| A3 | Betting adjusted for who won the card | −36 [−69, −3] | −26 [−39, −13] |
+| **A4** | **Best-response bid against the learned bid distribution** | **+130 [+78, +181]** | **+627 [+599, +655]** |
+| A5 | Anti-push cap + bid noise | −24 [−73, +26] | −43 [−61, −24] |
+| A6 | Opponent-type exploits, blended by λ | +2 [−16, +21] | −8 [−16, 0] |
+| A7 | Change detection | 0 (never fires vs. stationary bots) | 0 |
+| A8 | Time manager (lead lock off) | +3 [−20, +26] | +5 [−16, +27] |
+
+Against these local bots only the best-response bid (A4) clearly pays. A2, A3 and A5 cost a little.
+The local bots call down or bid badly, so they don't exercise the components aimed at a strong
+opponent. Against GTO Wizard the same bot wins +658 bb/100.
+
+The lead lock (A8 with lock on) stops playing once the lead can't be lost to the blinds. It turns
++3823 bb/100 into +27 but wins every duplicate match (96 of 96). The 2024 scoring rule isn't
+published, so the submitted bot has it off.
+
+### Other measurements
+
+| Question | Answer | Source |
+|---|---|---|
+| Does our bid leak our hand? | No. A logistic regression predicts our flop hand category from our bid at 49.7% accuracy vs. a 49.3% base rate (no noise); with noise, 49.6% vs. 49.1% | [leak_test.md](results/leak_test.md) |
+| Does change detection help vs. a bot that switches from calling station to nit at hand 500? | It fires on time (median trigger at hand 532) but **costs** 106 bb/100 [−170, −42] after the switch (paired over 10 seeds). Halving λ also stops us exploiting the new nit, and the decayed statistics were already adapting | [lambda.png](results/lambda.png) |
+| Win rates between all bots | final vs. A0 head-to-head: +215 [+122, +307]. final beats bots that bid badly far harder than A0 does (maniac +6007 vs. +2664; fixed20 +6638 vs. +1999) | [win_matrix.md](results/win_matrix.md) |
+| How much do duplicate deals help? | The per-deck CI is a median 1.32× narrower than a naive CI. The bots adapt within a match, so hands aren't independent: CIs are computed over matches, which are a median 1.12× wider than per-deck | [ablation.csv](results/ablation.csv) |
+| Does luck dominate an official 20-match result? | Partly. Scoring each called flop/turn all-in at its exact expectation halves the CI. Before the fixes it moved the result from −250 to −106 | [gtowizard-diagnostics.md](docs/gtowizard-diagnostics.md) §1 |
+| Clock | Uses 4.5–16.5 s of the 30 s bank per 1000-hand match on an idle machine; no timeouts in any official match (240 across three runs) | `tests/test_bot.py`, `results/official_*.md` |
+| Equity speed and accuracy | 6.0–7.4 million rollouts/s on one core (numba); estimates within 0.7 SE of exact enumeration on three reference spots (e.g. AA vs. KK 0.8127 vs. exact 0.81255) | [bench_equity.csv](results/bench_equity.csv) |
+
+![Bids vs. the value of the card](results/auction_bids.png)
+
+## What didn't work
+
+**1. The first full ablation ran the design exactly as specified. Four components lost money.**
+Each loss was traced to a concrete defect and fixed. The as-specified results are kept in
+[results/v1_as_specified/](results/v1_as_specified/).
+
+| Component | As specified | Cause | Fix |
+|---|---|---|---|
+| Best-response bid (A4) | −140 bb/100 (train) | It valued the card without the implied-odds multiplier μ that the break-even bid uses | One μ-consistent valuation for every auction rule |
+| Bid noise (A5) | −563 (held-out) | ±20% noise pushed a bid one chip under a fixed bidder's bid to above it, so we bought the card at a price above its value | Draw the noise only among bids whose expected value is close to the best one's |
+| Exploits (A6) | −1261 (train) | The "calling station" rule replaced EV-maximizing all-in value bets with a pot-size bet | Exploits only modify the base policy where it would act differently |
+| Bid-based range update (A2) | −72 (held-out) | It read hand information into a constant bid | Switch the update off when the bid explains < 10% of the variance in showdown data |
+
+The fifth defect surfaced afterwards. Fitting the bid distribution on bid/pot made a 100-chip fixed
+bidder look like it sometimes bid 300.
+
+**2. The first official benchmark lost to GTO Wizard (−250 bb/100), and the local opponents could not
+have shown why.** In those games:
+- **What we did:** the bot won 99% of auctions, then bet every flop, mostly all-in at a median 14× the pot.
+- **How GTO Wizard answered:** it folds hands without a pair and calls with made hands, so every called shove with a weak hand was a large loss.
+
+The logs contain both players' cards. I replayed all 20,000 hands through the bot and it reproduced
+every hand exactly. Its equity estimates were accurate, so the decision logic had to be wrong. Three
+defects, in order of cost ([docs/gtowizard-diagnostics.md](docs/gtowizard-diagnostics.md)):
+
+| Defect | Cost before the fix | Fix |
+|---|---|---|
+| TDD §12.3's "won the card: move up one size" moved the bot's EV-best pot bets to the next menu entry, which is all-in (about 15× pot) | −698 bb/100 on the 28% of hands it touched, vs. −104 checked down | The step stays within the pot-fraction menu |
+| Observed folds were bucketed by bet / (pot including the bet), queries by bet / pot. A 15× shove was stored as 0.94× and a pot bet as 0.5×, so pot bets were priced with shove fold rates | Wrong fold rate for every sized bet | One definition (bet / pot before the bet), plus an overbet bucket above 2× pot |
+| Fold rates ignored the opponent's revealed bid. GTO Wizard bids less with made hands, so its call rate runs from 52% in its lowest-bid quartile down to 4% in its highest | −184 bb/100 in the lowest quartile | Fold rates per bid tercile, shrunk to the pooled rate, used only when a G-test says they differ |
+
+| vs. GTO Wizard, 20 fresh report matches each | Before | After |
+|---|---|---|
+| final, bb/100 | −250 [−396, −103] | **+658 [+557, +759]** |
+| final, all-in adjusted | −106 [−177, −35] | +675 [+605, +745] |
+| Matches won | 4/20 | 20/20 |
+| Median flop bet after winning the card | 14× pot | 1.0× pot |
+| "We won the card, showdown" | −509 bb/100 | +208 |
+| "We won the card, they folded" | +272 | +440 |
+| "We won the card, we folded" | −28 | −113 |
+| A0 (shares the fold-model fixes) | −132 [−222, −43] | +107 [−1, +216] |
+
+The diagnosis predicted the bump fix alone was worth about +593 bb/100 ([CI +556, +630]) on a
+check-down counterfactual, which would put the all-in-adjusted result near +487. A first run with
+that fix (while the overbet bucket was still unlearned) measured +485 [+418, +553] at the same μ
+([results/v5_bump_fix_overbet_unlearned/](results/v5_bump_fix_overbet_unlearned/)). Every run is
+archived:
+- [results/v4_before_gtowizard_fixes/](results/v4_before_gtowizard_fixes/): before the fixes, including its 80 official game logs;
+- [results/v5_bump_fix_overbet_unlearned/](results/v5_bump_fix_overbet_unlearned/): the intermediate run (summaries only);
+- `results/`: current, including its 80 official game logs.
+
+A new held-out baseline, `made_hand`, now covers this class of opponent locally. It calls by
+relative made-hand strength and bids lower with a strong hand. A8-nolock beats it by +313.
+
+**3. The local opponents can't tune the implied-odds multiplier μ.** Every local baseline is passive
+after the flop, so against them the third card is worth almost any price. The tuning objective rises
+to the edge of every grid tried, up to μ = 14 ([tuning.csv](results/tuning.csv)). μ is therefore
+chosen on separate tuning matches against GTO Wizard, using the all-in-adjusted mean, and the headline
+comes from 20 fresh matches. After the fixes μ matters against GTO Wizard
+([official_tune.md](results/official_tune.md)): 1.8 gives +222, while 4.2 to 14 give +515 to +601,
+all adjusted. μ = 4.2 was selected.
+
+## Limitations
+
+- **One strong opponent.** GTO Wizard's bot is the only strong opponent tested. The 2024 tournament
+  field isn't public, so there is no placement to report. Its authors
+  built it in about five days, and they say its leaf-value heuristic "could never achieve superhuman
+  performance" ([their README](https://github.com/gtowizard-ai/mitpoker-2024)).
+- **The edge is exploitation.** GTO Wizard's bot resets its ranges every hand and doesn't learn
+  across hands, so a bot that learns its tendencies over 1000 hands is well placed. Against an
+  opponent that adapts, the edge would be smaller.
+- **These win rates aren't comparable to human poker win rates.** These are bot-vs-bot results in a
+  different game, with 200-big-blind stacks reset every hand.
+- **The local opponents are rule-based and weak.** The local +3823 mainly shows the bot plays legally
+  and profitably against simple strategies; those opponents can't tune μ (see above).
+
+## Next steps
+
+1. **"We won the card, we folded" (−113 bb/100).** With smaller bets, GTO Wizard now raises some of
+   them and we fold. Check the defence against raises over our own bets on the replay
+   (`experiments/replay_official.py`).
+2. **High-card bets are only break-even against GTO Wizard** (−4 bb/100, against −89 checked down).
+   That is already a large gain, but checking more of the weakest hands may add a little.
+3. **Revisit A3 and change detection locally.** Both cost chips against the local bots (A3 −36/−26,
+   change detection −106 after a switch). A3's c-bet rule needs an opponent that punishes it before it
+   can be judged.
+
+## Engineering
+
+- **Two engines, one bot.** A fast in-process port of the rules for 100k-hand experiments, and the
+  official socket engine for final numbers. A conformance test replays random hands through both.
+- **Leak-proof by construction.** Strategy code can only see a `RoundView` (own cards only), and an
+  import-graph test enforces it.
+- **Duplicate deals.** Every deck is played from both seats, which cancels most of the card luck in
+  comparisons.
+- **Tests:** 149 fast tests, plus two slow ones (both pass): 100 matches × 1000 hands against a random
+  bot with the clock enforced (no crashes, no illegal actions, no timeouts), and a fixed-seed regression
+  match against A0.
+
+## Layout
+
+```
+src/apbot/
+├── core/        cards, config, actions + RoundView, Bot protocol, seeding, combos (1326 hands)
+├── eval/        hand_eval (numba), equity (Monte Carlo, CRN), preflop_tables (169 classes)
+├── strategy/    value_of_info + bidding (auction), preflop, betting, clock, match (lead lock),
+│                params (ablation flags + parameters), bot (the pipeline)
+├── opponents/   range (Bayes over 1326 combos), model (Beta stats, Kaplan-Meier bids, λ),
+│                tracker (opponent actions from views), baselines
+├── engine/      holdem_auction (rules port), match (local runner), mit_adapter (official engine)
+├── logs/        hand_log (JSONL per hand)
+├── tournament.py, stats.py, registry.py
+bots/            mit_player.py: entry point the official engine runs
+experiments/     tune, ablation, run_tournament, plot_auction, leak_test, lambda_over_time,
+                 record_regression, bench_equity, official_benchmark, decompose_official,
+                 official_logs (log parser, exact equity, all-in adjustment), diagnose_official,
+                 replay_official (replays logged matches through the bot), ...
+scripts/         fetch_references.sh, build_mit_bot.sh, build_gtowizard.sh
+docs/            system-design.md, auction-pokerbot-strategy-tdd.md, gtowizard-diagnostics.md
+tests/           pytest suite (149 fast, 2 slow)
+results/         every table and figure in this README; official_gamelogs.tar.gz holds the 80 official
+                 game logs behind the GTO Wizard numbers; v1_ ... v5_ are earlier runs
+```
+
+## How to run
+
+**Requirements:** macOS or Linux, and [uv](https://docs.astral.sh/uv/getting-started/installation/),
+which installs Python 3.13 and every dependency itself. Building the GTO Wizard bot (step 4) is
+scripted for macOS only and needs the Xcode Command Line Tools (`xcode-select --install`).
+
+**1. Install and test (about 2 minutes).**
+
+```bash
+uv sync --extra reference              # eval7 is needed for the official engine and conformance tests
+./scripts/fetch_references.sh          # official engine and GTO Wizard bot, pinned commits -> external/
+APBOT_STRICT=1 uv run pytest -m "not slow"         # 149 tests, about 35 s
+uv run pytest -m slow                  # optional: 100 clocked matches + a regression match, about 6 min
+```
+
+**2. Watch the bot play (about 10 seconds).** One duplicate match, 1000 hands from each seat,
+against any registered bot (`final`, `A0` to `A8`, `made_hand`, `nit`, `maniac`, `check_call`, ...).
+It prints bb/100 with a 95% CI and writes nothing.
+
+```bash
+PYTHONPATH=src uv run python -m apbot.tournament final made_hand
+```
+
+`PYTHONPATH=src` is only needed where macOS marks the editable install's `.pth` file hidden, which
+Python 3.13 then skips. The experiment scripts set the path themselves.
+
+**3. Check the headline from the logs, without playing (about 1 minute).** The official game logs
+record both players' cards, so the results can be recomputed from them:
+
+```bash
+mkdir -p results/raw/official && tar -xzf results/official_gamelogs.tar.gz -C results/raw/official
+uv run python experiments/diagnose_official.py report     # actual and all-in-adjusted bb/100, per bot
+uv run python experiments/replay_official.py report       # replays every hand through the bot
+```
+
+**4. Rerun everything.** Each command rewrites its files in `results/`.
+
+```bash
+uv run python experiments/run_all.py   # local tuning, ablation, tournament, figures (about 1.5 h on 10 cores)
+
+./scripts/build_gtowizard.sh           # macOS: cmake/ninja via uv, Boost built from source (no Homebrew)
+uv run python experiments/official_benchmark.py tune      # choose mu on 40 tuning matches (about 10 min)
+uv run python experiments/official_benchmark.py report    # 40 fresh matches for the headline (about 9 min)
+uv run python experiments/decompose_official.py report
+uv run python experiments/diagnose_official.py report     # full-information tables (gtowizard-diagnostics.md)
+uv run python experiments/replay_official.py report       # the bot's own estimates at every decision
+```
+
+The official engine deals from an unseeded shuffle, so a rerun of step 4 gives new deals and a
+result within the CI, not the identical number.
+
+## License
+
+MIT (see [LICENSE](LICENSE)). The official engine and GTO Wizard's bot are not included; step 1
+clones them into `external/`, which is gitignored.

@@ -1,0 +1,4 @@
+            spot   equity   stderr  reference         z  rollouts_per_s
+    AA vs KK pre 0.812738 0.000872    0.81255  0.214939    5.689833e+06
+flush draw vs TP 0.459315 0.001114    0.45859  0.650617    6.334551e+06
+3 hole vs random 0.968178 0.000392    0.96827 -0.235674    5.248781e+06

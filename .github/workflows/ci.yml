@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      # The official 2024 engine is read at test time (conformance + adapter tests), never vendored.
+      # Pinned to the commit every result in results/ was produced with.
+      - run: |
+          git clone https://github.com/mitpokerbots/engine-2024 external/engine-2024
+          git -C external/engine-2024 checkout 3473fac
+      - run: uv sync --locked --extra reference
+      - run: uv run ruff check .
+      # The two slow tests (100 clocked matches, regression match) take about 6 minutes; run them locally.
+      - run: uv run pytest -q -m "not slow"
+        env:
+          APBOT_STRICT: "1"

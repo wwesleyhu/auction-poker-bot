@@ -1,0 +1,22 @@
+{
+  "bot": {
+    "name": "A7-tuned",
+    "step": 7,
+    "lead_lock": null,
+    "params": {
+      "mu": 14.0,
+      "kappa_a": 0.5
+    }
+  },
+  "opp": {
+    "name": "A0",
+    "step": 0,
+    "lead_lock": null,
+    "params": {}
+  },
+  "seed": 99,
+  "hands": 2000,
+  "bb100": 286.15,
+  "lo": 163.5769370380284,
+  "hi": 408.72306296197155
+}

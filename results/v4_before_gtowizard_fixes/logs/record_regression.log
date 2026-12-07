@@ -1,0 +1,1 @@
+{'bot': {'name': 'A7-tuned', 'step': 7, 'lead_lock': None, 'params': {'mu': 14.0, 'kappa_a': 0.5}}, 'opp': {'name': 'A0', 'step': 0, 'lead_lock': None, 'params': {}}, 'seed': 99, 'hands': 2000, 'bb100': np.float64(27.762500000000003), 'lo': np.float64(-139.2233724966676), 'hi': np.float64(194.74837249666763)}
