@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from apbot.core.combos import COMBOS, hand_class
+from apbot.core.combos import COMBOS, combo_index, hand_class
 from apbot.core.config import GameConfig
 from apbot.core.interfaces import BaseBot
 from apbot.core.types import Action, Bid, Call, Check, Fold, HandResult, MatchInfo, Raise, RoundView
@@ -26,7 +26,14 @@ from apbot.eval.equity import board_ranks
 from apbot.eval.hand_eval import warm_up
 from apbot.eval.preflop_tables import load as load_tables
 from apbot.logs.hand_log import HandLog
-from apbot.opponents.model import AntiPush, OpponentModel, action_likelihood, bid_likelihood, facing_bucket
+from apbot.opponents.model import (
+    AntiPush,
+    OpponentModel,
+    action_likelihood,
+    below_threshold,
+    bid_likelihood,
+    facing_bucket,
+)
 from apbot.opponents.range import Range
 from apbot.opponents.tracker import ActionEvent, HandTracker, event_for
 from apbot.strategy import betting, bidding
@@ -55,6 +62,8 @@ class _Hand:
     events: list = field(default_factory=list)
     decisions: list = field(default_factory=list)  # postflop sizing traces (betting.Decision.detail)
     last_decision: object = None  # the latest betting.Decision (replay/diagnostics)
+    # opponent postflop aggressive actions awaiting a showdown: (percentile of every combo, q used)
+    aggr_pending: list = field(default_factory=list)
 
 
 class AuctionBot(BaseBot):
@@ -76,7 +85,8 @@ class AuctionBot(BaseBot):
         self.model = OpponentModel(self.p, change_detection=self.flags.change_detection,
                                    bid_conditioned_folds=self.flags.auction_conditioning)
         self.self_model = OpponentModel(self.p)
-        self.anti_push = AntiPush(self.p.anti_push_window, self.p.anti_push_min_obs, self.p.rho0)
+        self.anti_push = AntiPush(self.p.anti_push_window, self.p.anti_push_min_obs, self.p.rho0,
+                                  self.p.anti_push_mode, self.p.anti_push_z, self.p.anti_push_min_events)
         self.lambda_history: list[float] = []
         self.auction_log: list[dict] = []
         self.hand_times: list[float] = []
@@ -123,6 +133,13 @@ class AuctionBot(BaseBot):
         for e in self.tracker.finish(result, self.cfg.starting_stack):
             self._on_event(e, board, is_opp=True)
         self._resolve_auction(result.bids, board)
+        if result.opp_hole and self.h.aggr_pending:
+            # where the shown hand sat in the range at each of its postflop aggressive actions; the
+            # range is over pre-auction 2-card combos, so use opp_hole[:2] (engine appends the auction card)
+            idx = combo_index(*sorted(result.opp_hole[:2]))
+            for pct, q in self.h.aggr_pending:
+                below, exposure = below_threshold(float(pct[idx]), q, self.p.likelihood_tau)
+                self.model.observe_contamination(below, exposure)
         a = self.h.auction
         if a is not None and result.opp_hole and None not in result.bids and self.flags.auction_conditioning:
             # the engine appends the auction card last, so [:2] are the pre-auction hole cards
@@ -175,8 +192,11 @@ class AuctionBot(BaseBot):
         h.auction_seen = True
         x, mine = int(bids[1 - self.seat]), int(bids[self.seat])
         self.model.observe_bid(x, a["pot"])
+        self.model.card_state = "won" if x > mine else "lost" if x < mine else "tie"  # opponent's side
         if mine > x:
             self.anti_push.record_win(x, a["b_star"])
+        if a.get("push_pi") is not None:
+            self.anti_push.record_forecast(x, a["b_star"], mine, a["push_pi"])
         if self.flags.auction_conditioning and not self.h.locked and self.model.bid_informative:
             live = h.opp_range.w > 0
             m = self.clock.opp_delta_rollouts(self.info)
@@ -217,12 +237,16 @@ class AuctionBot(BaseBot):
                 if e.facing == 0:
                     q_a, q_f = model.rate("bet_when_checked"), 0.0
                 else:
-                    q_a, q_f = model.rate("raise_vs_bet"), model.rate(facing_bucket(e.facing, e.pot_before))
+                    q_a, q_f = model.raise_rate(), model.rate(facing_bucket(e.facing, e.pot_before))
             if e.aggressive and e.all_in:
                 q_a = model.rate_with_prior("shove", p.prior_raise_frac)
             pct = rng_.percentile(strength)
             q_f = 0.0 if e.aggressive else q_f
-            rng_.update(action_likelihood(pct, e.aggressive, q_a, p.likelihood_tau, q_f))
+            postflop_opp = is_opp and e.street > 0
+            eps = model.contamination if (postflop_opp and p.raise_contamination) else 0.0
+            rng_.update(action_likelihood(pct, e.aggressive, q_a, p.likelihood_tau, q_f, eps))
+            if postflop_opp and e.aggressive and p.raise_contamination:
+                h.aggr_pending.append((pct, q_a))  # scored at showdown (hand_over)
         model.observe_action(e, first_sb)
 
     # ------------------------------------------------------------------ decisions
@@ -256,9 +280,13 @@ class AuctionBot(BaseBot):
             else:
                 b = bidding.add_noise(b, p.eta, self.rng)
         bid = bidding.clip_legal(b, view.bid_bounds)
+        # F's forecast that the opponent's bid lands in (b*, our bid): the calibrated anti-push test
+        # scores it once the bids are revealed. No randomness: the frozen final's play is unchanged.
+        push_pi = (float(np.sum(dist[1][(dist[0] > bstar) & (dist[0] < bid)])) if dist is not None else None)
         h.auction = dict(pot=pot, b_star=bstar, delta=eq.delta, eq_win=eq.eq_win, eq_lose=eq.eq_lose,
                          b_opt=b_opt, bid=bid, capped=capped, hole_class=hand_class(*view.hole), n=n,
-                         hole=list(view.hole), flop=list(view.board), hand=info.round_num)
+                         hole=list(view.hole), flop=list(view.board), hand=info.round_num,
+                         push_pi=push_pi, push_rho=self.anti_push.rho, push_z=self.anti_push.excess_z)
         return Bid(bid)
 
     def _postflop(self, info: MatchInfo, view: RoundView) -> Action:

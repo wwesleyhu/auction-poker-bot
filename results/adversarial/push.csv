@@ -1,0 +1,5 @@
+final,opponent,price_over_bstar,share_priced_above_bstar,share_capped,final_won_card,pusher_push_share,final_bb100
+final,pusher,"0.98 [0.82, 1.14]",0.286,0.285,0.766,0.464,"+251 [+151, +351]"
+final,made_hand,"0.62 [0.57, 0.68]",0.056,0.0,0.943,,"+333 [+249, +417]"
+final-nocap,pusher,"1.13 [0.99, 1.27]",0.377,0.0,0.806,0.464,"+216 [+143, +290]"
+final-nocap,made_hand,"0.62 [0.57, 0.68]",0.056,0.0,0.943,,"+333 [+249, +417]"

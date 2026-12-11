@@ -14,7 +14,7 @@ import pandas as pd
 
 from apbot.core.config import GameConfig
 from apbot.core.interfaces import Bot
-from apbot.core.rng import bot_rng, shuffled_deck
+from apbot.core.rng import bot_rng, match_stream, shuffled_deck
 from apbot.core.types import HandResult, MatchInfo
 from apbot.engine import holdem_auction as R
 
@@ -82,6 +82,10 @@ def play_match(bot_a: Bot, bot_b: Bot, cfg: GameConfig, n_hands: int, root_seed:
     sides = [_Side(bot_a, clock=cfg.game_clock_s), _Side(bot_b, clock=cfg.game_clock_s)]
     bot_a.new_match(cfg, bot_rng(root_seed, 0 if a_first_sb else 2))
     bot_b.new_match(cfg, bot_rng(root_seed, 1 if a_first_sb else 3))
+    for role, bot in enumerate((bot_a, bot_b)):  # optional hook (core/interfaces.py BaseBot)
+        hook = getattr(bot, "set_match_stream", None)
+        if hook is not None:
+            hook(match_stream(root_seed, role))
     rows = []
     for h in range(n_hands):
         a_seat = (h % 2) if a_first_sb else 1 - (h % 2)

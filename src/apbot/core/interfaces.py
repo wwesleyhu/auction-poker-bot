@@ -47,3 +47,10 @@ class BaseBot:
 
     def hand_over(self, info: MatchInfo, result: HandResult) -> None:
         pass
+
+    def set_match_stream(self, rng: np.random.Generator) -> None:
+        """Optional hook, local runner only: called right after ``new_match`` with a stream that is
+        identical in both halves of a duplicate match (seeded by the match seed and the bot's A/B
+        role, not by its seat). Experiment opponents whose behavior must not depend on which half
+        they play in (adaptive.switcher's switch schedule) draw from it. The official engine never
+        calls it, and a bot must work without it. Default: ignore."""

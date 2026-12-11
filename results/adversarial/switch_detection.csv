@@ -1,0 +1,13 @@
+opponent,row,switches_per_match,detected_share,missed_share,median_delay,iqr,false_alarms_per_1000
+switch_bet,A7,8.6,0.663,0.337,32.5,18-60,0.05
+switch_bet,A7-soft,8.6,0.663,0.337,32.0,18-60,0.05
+switch_bid,A7,8.6,0.0,1.0,,nan-nan,0.0
+switch_bid,A7-soft,8.6,0.0,1.0,,nan-nan,0.0
+switch_all,A7,8.6,0.581,0.419,37.5,19-80,0.05
+switch_all,A7-soft,8.6,0.581,0.419,37.5,20-78,0.05
+switch_bet_h250,A7,3.4,0.676,0.324,21.5,12-30,0.1
+switch_bet_h250,A7-soft,3.4,0.676,0.324,21.5,12-30,0.1
+switch_bid_h250,A7,3.4,0.059,0.941,62.0,40-90,0.0
+switch_bid_h250,A7-soft,3.4,0.059,0.941,62.0,40-90,0.0
+switch_all_h250,A7,3.4,0.529,0.471,18.5,12-32,0.05
+switch_all_h250,A7-soft,3.4,0.529,0.471,18.5,12-32,0.05

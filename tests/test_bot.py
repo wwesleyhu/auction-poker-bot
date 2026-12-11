@@ -67,3 +67,68 @@ def test_regression_vs_a0_stays_in_its_ci():
     s = summarize_matches(run_duplicate((ref["bot"], ref["opp"], ref["seed"], ref["hands"]))).iloc[0]
     assert ref["lo"] <= s.bb100 <= ref["hi"]
     assert np.isfinite(s.bb100)
+
+
+# ---------------------------------------------------------------------- adjustments (doc §5)
+
+ADJUSTED = dict(anti_push_mode="calibrated", raise_by_card_state=True, raise_contamination=True)
+
+
+@pytest.mark.parametrize("opp", ["counter_cbet", "switch_bid", "pusher", "random"])
+def test_adjusted_final_is_legal_and_every_new_mechanism_is_wired(opp):
+    """All three adjustments on (A7, so the match is deterministic): no illegal action, the
+    calibrated anti-push test receives a forecast for auctions where F exists, the opponent model
+    learns raise rates per auction outcome, and showdowns of the opponent's postflop aggression
+    feed the contamination estimate."""
+    from apbot.strategy.bot import AuctionBot
+    from apbot.strategy.params import ladder
+
+    bot = AuctionBot(ladder(7), StrategyParams(mu=4.2, **ADJUSTED), name="adjusted")
+    df = play_match(bot, make(opp), CFG, 400, root_seed=11)
+    assert df.attrs["a_violations"] == 0 and bot.repairs == 0
+    with_f = [a for a in bot.auction_log if a.get("push_pi") is not None]
+    assert with_f and all(0.0 <= a["push_pi"] <= 1.0 for a in with_f)
+    assert len(bot.anti_push.forecasts) == min(len(with_f), bot.p.anti_push_window)
+    assert sum(s.n_eff for s in bot.model.raise_by_state.values()) > 0
+    if opp != "random":  # random rarely reaches a showdown after its own postflop raise
+        assert bot.model.eps_exposure > 0
+    assert 0.0 <= bot.model.contamination <= bot.p.contamination_max
+
+
+def test_default_params_leave_the_new_mechanisms_inert():
+    """With default params (the frozen final) the new state is computed but never used: rho-mode
+    anti-push, pooled raise rate, eps = 0 in the likelihood (no showdowns are scored)."""
+    from apbot.strategy.bot import AuctionBot
+    from apbot.strategy.params import ladder
+
+    bot = AuctionBot(ladder(7), StrategyParams(mu=4.2), name="default")
+    play_match(bot, make("counter_cbet"), CFG, 200, root_seed=11)
+    assert bot.anti_push.mode == "rho" and bot.model.eps_exposure == 0.0
+
+
+def test_final_carries_the_adopted_design():
+    """final (and the final-mu<x> variants used for official tuning) = tuned params + FINAL_DESIGN,
+    the options adopted from the adversarial evaluation (doc §6); v1 is the same with them off."""
+    from apbot.registry import FINAL_DESIGN, final_params
+
+    for bot in (make("final"), make("final-mu1.8")):
+        for k, v in FINAL_DESIGN.items():
+            assert getattr(bot.p, k) == v
+    assert make("final-mu1.8").p.mu == 1.8
+    assert final_params(anti_push_mode="rho").anti_push_mode == "rho"  # overrides win
+
+
+def test_final_v1_is_the_frozen_v1_parameters():
+    """final-v1 (registry) must equal the v1 record: tuned values with every FINAL_DESIGN option at
+    its default, so the official comparison plays the bot that was frozen as v1."""
+    from dataclasses import fields
+
+    from apbot.registry import FINAL_DESIGN, final_params
+
+    v1, v2 = make("final-v1").p, make("final").p
+    defaults = StrategyParams()
+    for k in FINAL_DESIGN:
+        assert getattr(v1, k) == getattr(defaults, k)
+    for f in fields(StrategyParams):
+        if f.name not in FINAL_DESIGN:
+            assert getattr(v1, f.name) == getattr(v2, f.name) == getattr(final_params(), f.name)

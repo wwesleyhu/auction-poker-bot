@@ -147,6 +147,16 @@ class RuleBot(BaseBot):
         return Call() if strength >= 1 else Fold()
 
 
+def nit() -> RuleBot:
+    """Tight: raises the top 10% preflop, continues with the top 15%; postflop bets two pair or better."""
+    return RuleBot("nit", open_frac=0.10, call_frac=0.15, value_cat=2, call_cat=1)
+
+
+def zero_bid() -> RuleBot:
+    """Loose-passive bettor that never bids for the card."""
+    return RuleBot("zero_bid", open_frac=0.35, call_frac=0.70, value_cat=2, call_cat=1, bid_frac=0.0)
+
+
 class ManiacBot(BaseBot):
     """Raises pot-size at every opportunity, calls otherwise, bids half the pot."""
 
@@ -222,6 +232,34 @@ class MadeHandBot(RuleBot):
         if s >= 1 and (top_or_better or not overbet):
             return Call()
         return Fold()
+
+
+class CbetFoldBot(MadeHandBot):
+    """Predictable c-bettor: bets 1x pot whenever it is checked to (or acts first) after the flop,
+    and folds to a raise over its bet unless it has two pair or better (``MadeHandBot`` strength 2).
+    Preflop, bids and calls of an unraised bet are ``MadeHandBot``'s.
+
+    It is the sanity target for the counter-c-bet adversary (docs/adaptive-opponents-tdd.md §10,
+    Appendix A): ``nit`` never folds once it has bet, because it bets only "strength 2" hands and
+    RuleBot re-raises those, so a bot that learns fold-to-raise rates has nothing to learn there.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.name = "cbet_fold"
+
+    def act(self, info: MatchInfo, view: RoundView) -> Action:
+        if view.street == 0 or view.auction:
+            return super().act(info, view)
+        s, _ = self._strength(view)
+        if view.continue_cost == 0:
+            if Raise in view.legal:
+                lo, hi = view.raise_bounds  # type: ignore[misc]
+                return Raise(int(min(max(view.pot, lo), hi)))  # 1x pot (pips are 0 when checked to)
+            return Check()
+        if view.pips[view.seat] > 0 and s < 2:  # our bet was raised
+            return Fold()
+        return super().act(info, view)
 
 
 class SwitchingBot(BaseBot):

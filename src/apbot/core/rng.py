@@ -19,3 +19,9 @@ def shuffled_deck(root_seed: int, hand: int) -> tuple[int, ...]:
 
 def bot_rng(root_seed: int, match_side: int) -> np.random.Generator:
     return np.random.default_rng([root_seed, 1, match_side])
+
+
+def match_stream(root_seed: int, role: int) -> np.random.Generator:
+    """Stream for bot role A (0) or B (1), the same in both seat orders of a duplicate match
+    (``Bot.set_match_stream``). Independent of the deck and bot streams (different spawn key)."""
+    return np.random.default_rng([root_seed, 2, role])

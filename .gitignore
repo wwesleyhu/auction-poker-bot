@@ -17,3 +17,7 @@ results/raw/
 results/*/raw_official/
 results/*/ablation_hands.csv.gz
 results/**/official_*_replay.csv
+
+# Per-spot CSVs of experiments/paired_replay_official.py (39 MB); regenerate in about 2 minutes from
+# official_gamelogs.tar.gz. The summary, results/official_report_paired_replay.md, is kept.
+results/official_report_paired_replay/

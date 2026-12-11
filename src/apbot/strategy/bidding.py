@@ -65,8 +65,16 @@ def add_noise(b: float, eta: float, rng: np.random.Generator) -> float:
 def ev_aware_noise(b: float, eta: float, rng: np.random.Generator, eq: AuctionEquities, pot: float,
                    opp_bids: np.ndarray, max_bid: int, probs: np.ndarray | None = None,
                    tol: float = 0.10) -> int:
-    """A uniform draw from the integer bids within +-eta of b whose EV is within tol*pot of the best."""
+    """A uniform draw from the integer bids within +-eta of b whose EV is within tol*pot of the best.
+
+    Guard: ``bin_bid`` rounds a bid in (0.6 P, 0.64 P] up to the 0.8 P level; when max_bid < 0.64 P
+    the whole +-eta window lies above the legal ceiling (lo = floor(0.64 P) > hi = max_bid; e.g. pot
+    100, max_bid 62, bid 61 -> 80 -> [64, 62]) and the grid is empty. Return max_bid, as clip_legal
+    would. Without binning b <= max_bid here (bid_opt searches 0..max_bid), so this never fires.
+    """
     lo, hi = max(0, int(np.floor(b * (1 - eta)))), min(max_bid, int(np.ceil(b * (1 + eta))))
+    if lo > hi:  # bid_binning pushed b above max_bid; clip_legal will enforce it anyway
+        return max_bid
     grid = np.arange(lo, hi + 1)
     ev = np.atleast_1d(expected_value(grid, opp_bids, eq, pot, probs))
     ok = grid[ev >= ev.max() - tol * pot]

@@ -12,8 +12,10 @@ from dataclasses import replace
 from pathlib import Path
 
 from apbot.core.interfaces import Bot
+from apbot.opponents.adaptive import CounterCbet, Exp3Meta, Mirror, Pusher, Sniper, Switcher
 from apbot.opponents.baselines import (
     BidEverythingBot,
+    CbetFoldBot,
     CheckCallBot,
     ConstantBidBot,
     FixedBidBot,
@@ -21,21 +23,13 @@ from apbot.opponents.baselines import (
     MadeHandBot,
     ManiacBot,
     PreflopAllInBot,
-    RuleBot,
     SwitchingBot,
     UniformRandomBot,
+    nit,
+    zero_bid,
 )
 from apbot.strategy.bot import AuctionBot
 from apbot.strategy.params import StrategyParams, ladder
-
-
-def nit() -> RuleBot:
-    return RuleBot("nit", open_frac=0.10, call_frac=0.15, value_cat=2, call_cat=1)
-
-
-def zero_bid() -> RuleBot:
-    return RuleBot("zero_bid", open_frac=0.35, call_frac=0.70, value_cat=2, call_cat=1, bid_frac=0.0)
-
 
 BOTS: dict[str, Callable[[], Bot]] = {
     "check_call": CheckCallBot,
@@ -52,6 +46,19 @@ BOTS: dict[str, Callable[[], Bot]] = {
     "maniac": ManiacBot,
     "made_hand": MadeHandBot,
     "station->nit": lambda: SwitchingBot(CheckCallBot(), nit(), 500),
+    "cbet_fold": CbetFoldBot,  # sanity target for counter_cbet (docs/adaptive-opponents-tdd.md §10)
+    # Adaptive opponents (docs/adaptive-opponents-tdd.md). Never used for tuning (§11).
+    "sniper": Sniper,
+    "pusher": Pusher,
+    "counter_cbet": CounterCbet,
+    "switch_bet": lambda: Switcher("bet", 1 / 100, name="switch_bet"),
+    "switch_bid": lambda: Switcher("bid", 1 / 100, name="switch_bid"),
+    "switch_all": lambda: Switcher("all", 1 / 100, name="switch_all"),
+    "switch_bet_h250": lambda: Switcher("bet", 1 / 250, name="switch_bet_h250"),
+    "switch_bid_h250": lambda: Switcher("bid", 1 / 250, name="switch_bid_h250"),
+    "switch_all_h250": lambda: Switcher("all", 1 / 250, name="switch_all_h250"),
+    "mirror": Mirror,
+    "exp3_meta": Exp3Meta,
 }
 for _k in range(9):
     BOTS[f"A{_k}"] = (lambda k: lambda: AuctionBot(ladder(k), name=f"A{k}"))(_k)
@@ -70,7 +77,29 @@ def tuned_params() -> StrategyParams:
     return replace(StrategyParams(), **json.loads(TUNED_PATH.read_text())["params"])
 
 
-BOTS["final"] = lambda: AuctionBot(ladder(8, lead_lock=False), tuned_params(), name="final")
+# Design choices adopted into final from the adversarial evaluation (docs/adversarial-evaluation.md
+# §5-§6), kept apart from tuned_params.json because tune.py and official_benchmark.py rewrite that file
+# whole. Each is an option whose default is the earlier final (v1); results/frozen/final_v1.json is
+# the baseline they are measured against, and experiments/candidates.py applies the rollback rule.
+#   anti_push_mode="calibrated": cap the bid at b* only on a significant excess of prices in (b*, bid)
+#       over the bid model's forecast (v1's rho trigger froze in regimes we never win; doc §5.1)
+#   raise_contamination: epsilon-contaminated postflop range likelihood, eps learned from showdowns
+# v2 also set raise_by_card_state=True (the raiser's aggression rate per auction outcome); v3 drops it
+# under the rollback rule: alone it moved neither set (baselines -1 [-10, +8], adversarial +3 [-38, +44]
+# bb/100 vs v1, results/candidates.md), so it is complexity with no measured benefit.
+FINAL_DESIGN: dict = dict(anti_push_mode="calibrated", raise_contamination=True)
+
+
+def final_params(**overrides) -> StrategyParams:
+    """final's parameters: tuned values + FINAL_DESIGN (+ overrides, e.g. mu for official tuning)."""
+    return replace(tuned_params(), **{**FINAL_DESIGN, **overrides})
+
+
+BOTS["final"] = lambda: AuctionBot(ladder(8, lead_lock=False), final_params(), name="final")
+# The previous final (v1, results/frozen/final_v1.json): tuned values without FINAL_DESIGN. Kept so
+# it can play GTO Wizard in the same official run as final (those matches are not duplicate, so a
+# comparison with archived matches would be unpaired in time as well as in deals).
+BOTS["final-v1"] = lambda: AuctionBot(ladder(8, lead_lock=False), tuned_params(), name="final-v1")
 
 # fixed100 moved from HELDOUT to TRAIN (2026-12-07): with no high bidder in TRAIN, nothing in the
 # tuning set punishes overbidding, and the tuning objective rose without bound in mu (driven by
@@ -81,6 +110,11 @@ BOTS["final"] = lambda: AuctionBot(ladder(8, lead_lock=False), tuned_params(), n
 TRAIN = ("random", "check_call", "nit", "fixed20", "bid0.5pot", "fixed100")
 HELDOUT = ("maniac", "fixed5", "zero_bid", "preflop_all_in", "bid_everything", "made_hand")
 BASELINES = (*TRAIN, *HELDOUT)
+# Adaptive opponents (docs/adaptive-opponents-tdd.md §11): reported separately, NEVER used for tuning.
+# If a weakness found here leads to a fix in final, add a fresh variant (new seed / parameters) of the
+# adversary that found it and report on that too (§11 step 4).
+ADVERSARIAL = ("sniper", "pusher", "counter_cbet", "switch_bet", "switch_bid", "switch_all",
+               "mirror", "exp3_meta")
 LADDER = tuple(f"A{k}" for k in range(9))
 
 
@@ -88,7 +122,7 @@ def make(name: str) -> Bot:
     """A registered bot, or ``final-mu<x>``: the final bot with mu = x (official-engine tuning)."""
     if name.startswith("final-mu") and name not in BOTS:
         mu = float(name.removeprefix("final-mu"))
-        return AuctionBot(ladder(8, lead_lock=False), replace(tuned_params(), mu=mu), name=name)
+        return AuctionBot(ladder(8, lead_lock=False), final_params(mu=mu), name=name)
     return BOTS[name]()
 
 
@@ -97,4 +131,5 @@ def register_tuned(name: str, step: int, params: StrategyParams, lead_lock: bool
     BOTS[name] = lambda: AuctionBot(ladder(step, lead_lock), params, name=name)
 
 
-__all__ = ["BASELINES", "BOTS", "HELDOUT", "LADDER", "TRAIN", "make", "register_tuned", "tuned_params"]
+__all__ = ["ADVERSARIAL", "BASELINES", "BOTS", "FINAL_DESIGN", "HELDOUT", "LADDER", "TRAIN", "final_params",
+           "make", "register_tuned", "tuned_params"]

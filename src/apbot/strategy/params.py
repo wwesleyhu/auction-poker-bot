@@ -60,6 +60,13 @@ class StrategyParams:
     noise_ev_tol: float = 0.10  # EV-aware noise: max EV given up vs. the best bid, x pot [Heuristic]
     anti_push_window: int = 50
     anti_push_min_obs: int = 10  # don't trigger on fewer won auctions [Heuristic guard]
+    # Anti-push trigger (docs/adversarial-evaluation.md §4.3, §5): "rho" = TDD §9.4 (share of recent WON
+    # auctions priced above b*; default, the frozen final); "calibrated" = cap only when the opponent's
+    # bid lands in (b*, our bid) significantly more often than F forecast (calibration test, Dawid
+    # 1982), over the last ``anti_push_window`` auctions; "off" = never cap.
+    anti_push_mode: str = "rho"
+    anti_push_z: float = 2.33  # one-sided 1% normal quantile for the calibration excess [Canonical]
+    anti_push_min_events: int = 5  # (b*, bid) prices seen before the test may fire [Heuristic guard]
     f_confident: int = 30  # exact bid observations before F is trusted (§13.2)
     beta0: float = 1.0  # opponent bid likelihood defaults (§9.7)
     s_bid0: float = 0.7
@@ -98,7 +105,24 @@ class StrategyParams:
     short_halflife: float = 30.0
     long_halflife: float = 300.0
     z_trigger: float = 3.0
+    change_penalty: float = 0.5  # lambda multiplier on a change trigger (§13.5 halves it) [Heuristic]
     z_min_obs: float = 10.0  # short-window effective count needed before testing [Heuristic guard]
+
+    # ---- raise-range model (docs/adversarial-evaluation.md §4.4, §5); both off = the frozen final
+    # The raiser's aggression rate q, taken per auction outcome (the raiser won / lost / tied the card)
+    # and shrunk to the pooled raise_vs_bet rate with this many pseudo-observations [Canonical:
+    # empirical-Bayes shrinkage, as fold_bid_prior].
+    raise_by_card_state: bool = False
+    raise_state_prior: float = 10.0
+    # epsilon-contamination of the postflop threshold likelihood (Huber 1964): with probability eps an
+    # aggressive action is independent of hand strength. eps is estimated from showdowns of the
+    # opponent's postflop aggressive actions, starting from eps0 with ``contamination_prior_n``
+    # pseudo-units of exposure. eps0 small: the model stays close to the threshold model until
+    # showdowns say otherwise [Heuristic prior].
+    raise_contamination: bool = False
+    contamination_eps0: float = 0.05
+    contamination_prior_n: float = 10.0
+    contamination_max: float = 0.9
 
     # ---- rollout budgets: fixed (A0-A7) and clock-driven (A8, §7)
     n_auction: int = 3000

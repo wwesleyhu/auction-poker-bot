@@ -13,7 +13,8 @@ jobs:
           git -C external/engine-2024 checkout 3473fac
       - run: uv sync --locked --extra reference
       - run: uv run ruff check .
-      # The two slow tests (100 clocked matches, regression match) take about 6 minutes; run them locally.
+      # The slow tests (clocked matches, a regression match, adaptive-opponent sanity tests) take about
+      # 8 minutes; run them locally.
       - run: uv run pytest -q -m "not slow"
         env:
           APBOT_STRICT: "1"

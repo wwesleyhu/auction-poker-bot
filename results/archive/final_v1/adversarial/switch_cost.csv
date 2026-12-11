@@ -1,0 +1,13 @@
+opponent,comparison,bb100_after_switch,matches
+switch_bet,A7 - A6,"+11 [-116, +138]",10
+switch_bet,A7-soft - A6,"+11 [-116, +138]",10
+switch_bid,A7 - A6,"+0 [+0, +0]",10
+switch_bid,A7-soft - A6,"+0 [+0, +0]",10
+switch_all,A7 - A6,"+64 [-5, +132]",10
+switch_all,A7-soft - A6,"+61 [-20, +141]",10
+switch_bet_h250,A7 - A6,"+49 [-323, +422]",10
+switch_bet_h250,A7-soft - A6,"+49 [-323, +422]",10
+switch_bid_h250,A7 - A6,"+3 [-3, +9]",10
+switch_bid_h250,A7-soft - A6,"+3 [-3, +9]",10
+switch_all_h250,A7 - A6,"+121 [-28, +270]",10
+switch_all_h250,A7-soft - A6,"+122 [-27, +271]",10

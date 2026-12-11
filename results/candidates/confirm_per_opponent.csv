@@ -1,0 +1,21 @@
+opponent,set,v1,v1_capped,v3,v3_capped
+random,baseline,1063,0.639,"+554 [+416, +691]",0.024
+check_call,baseline,7665,0.0,"+2 [-22, +26]",0.0
+nit,baseline,330,0.0,"+1 [-15, +18]",0.0
+fixed20,baseline,4256,0.0,"-3 [-60, +54]",0.0
+bid0.5pot,baseline,7348,0.0,"+9 [-35, +53]",0.0
+fixed100,baseline,2889,0.0,"-27 [-56, +3]",0.0
+maniac,baseline,6047,0.0,"+167 [+60, +274]",0.0
+fixed5,baseline,7365,0.0,"+35 [-27, +96]",0.0
+zero_bid,baseline,1697,0.0,"-14 [-38, +10]",0.0
+preflop_all_in,baseline,771,0.0,"+0 [+0, +0]",0.0
+bid_everything,baseline,6220,0.0,"+1 [-7, +9]",0.0
+made_hand,baseline,337,0.0,"+23 [-25, +72]",0.0
+sniper,adversarial,47,0.604,"-47 [-127, +33]",0.473
+pusher,adversarial,238,0.349,"+30 [-40, +100]",0.274
+counter_cbet,adversarial,434,0.0,"+29 [-27, +84]",0.0
+switch_bet,adversarial,1564,0.0,"+143 [+18, +268]",0.0
+switch_bid,adversarial,1873,0.278,"+438 [+144, +732]",0.14
+switch_all,adversarial,2777,0.217,"+249 [+92, +405]",0.164
+mirror,adversarial,1385,0.709,"+303 [+163, +443]",0.613
+exp3_meta,adversarial,733,0.138,"+150 [-20, +320]",0.114

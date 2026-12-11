@@ -1,0 +1,2 @@
+variant,baselines,adversarial,significant_losses_over_100,keep (rule 1-3)
+v3,"+62 [+44, +80]","+162 [+106, +218]",none,yes

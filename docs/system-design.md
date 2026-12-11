@@ -248,6 +248,7 @@ Every module is implemented; `APBOT_STRICT=1 uv run pytest` runs with no skips.
 | `logs/hand_log.py` | 14 | `test_bot.py` |
 | `strategy/params.py` (`Ablation`, `StrategyParams`) | 15–16 | — |
 | `strategy/bot.py` | 3 | `test_bot.py` (integration, regression vs. A0) |
+| `opponents/adaptive/` (adaptive opponents) | adaptive-opponents TDD | `test_adaptive.py`, `test_architecture.py` |
 | `experiments/` | 19 | tune, ablation, run_tournament, plot_auction, leak_test, lambda_over_time, record_regression, official_benchmark, decompose_official, official_logs, diagnose_official, replay_official |
 
 ## 12. Open questions (answered by the experiments)

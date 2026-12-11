@@ -95,6 +95,7 @@ def main() -> None:
     ap.add_argument("--matches", type=int, default=None, help="per bot (default: tune 10, report 20)")
     ap.add_argument("--parallel", type=int, default=3)
     ap.add_argument("--rounds", type=int, default=1000)
+    ap.add_argument("--bots", nargs="+", default=["final", "A0"], help="report phase: our bots to play")
     args = ap.parse_args()
     if not (GTOW_SRC / "build" / "pokerbot").exists():
         raise SystemExit("GTO Wizard bot not built: run scripts/build_gtowizard.sh")
@@ -118,7 +119,7 @@ def main() -> None:
         lines = summary(df, f"# mu selection vs GTO Wizard 2024 (tuning matches; {head})")
         lines += ["", f"Selected: {best}. Written to src/apbot/data/tuned_params.json."]
     else:
-        df = play("report", ["final", "A0"], args.matches or 20, args.parallel, args.rounds)
+        df = play("report", args.bots, args.matches or 20, args.parallel, args.rounds)
         lines = summary(df, f"# Official engine vs GTO Wizard 2024 (fresh matches; {head})")
     df.to_csv(RESULTS / f"official_{args.phase}.csv", index=False)
     lines += ["", f"({time.time() - t0:.0f} s)"]

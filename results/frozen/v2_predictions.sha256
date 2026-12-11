@@ -1,0 +1,2 @@
+2f3e0f8d8b609da49595c9755268dc3ddf91ae5cebe301f57323c3671fc391cf  docs/adversarial-evaluation.md §6.3 (from '### 6.3 Predictions for the v2 runs' to the end of the file), recorded 2026-12-11T06:58:51+00:00 before any v2 run
+note (2026-12-11, when §7 was appended): the range now ends where '## 7.' begins; verify as sha256 of that text with trailing newlines reduced to one.

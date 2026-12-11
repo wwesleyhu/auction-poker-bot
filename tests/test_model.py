@@ -3,7 +3,13 @@
 import numpy as np
 import pytest
 
-from apbot.opponents.model import BetaStat, OpponentModel, action_likelihood, kaplan_meier
+from apbot.opponents.model import (
+    BetaStat,
+    OpponentModel,
+    action_likelihood,
+    below_threshold,
+    kaplan_meier,
+)
 from apbot.opponents.tracker import ActionEvent
 from apbot.strategy.params import StrategyParams
 
@@ -200,3 +206,78 @@ def test_constant_bidder_lands_in_the_middle_tercile():
         m.end_hand()
     m.observe_bid(20, 10)
     assert m.bid_bin == 1
+
+
+# ---------------------------------------------------------------------- raise-range model (doc §4.4 / §5)
+
+
+def test_contamination_zero_is_the_original_likelihood():
+    pct = np.linspace(0.005, 0.995, 100)
+    for aggressive in (True, False):
+        a = action_likelihood(pct, aggressive, q_aggr=0.3, tau=0.02, q_fold=0.2)
+        b = action_likelihood(pct, aggressive, q_aggr=0.3, tau=0.02, q_fold=0.2, eps=0.0)
+        np.testing.assert_array_equal(a, b)
+
+
+def test_contamination_keeps_the_marginal_rate_and_lifts_the_floor():
+    """Both mixture components have aggression rate q, so the mixture's marginal is still q; a hand
+    far below the threshold gets eps * q instead of the 1e-4 clip."""
+    pct = (np.arange(100000) + 0.5) / 100000  # uniform over the range
+    q, eps = 0.2, 0.3
+    aggr = action_likelihood(pct, True, q_aggr=q, tau=0.02, eps=eps)
+    assert aggr.mean() == pytest.approx(q, abs=2e-3)
+    assert aggr[0] == pytest.approx(eps * q, rel=1e-3)
+    passive = action_likelihood(pct, False, q_aggr=q, tau=0.02, eps=eps)
+    assert (aggr + passive).max() == pytest.approx(1.0, abs=1e-3)  # no fold component: they sum to 1
+
+
+def test_below_threshold_estimator_recovers_eps_by_simulation():
+    """Method of moments: sum 1{pct < t} / sum t estimates eps under the mixture (docstring)."""
+    rng = np.random.default_rng(7)
+    q, tau = 0.25, 0.05
+    for eps in (0.0, 0.2, 0.5):
+        pct = rng.random(400000)
+        p_aggr = action_likelihood(pct, True, q_aggr=q, tau=tau, eps=eps)
+        shown = pct[rng.random(len(pct)) < p_aggr]  # the hands that raised
+        hits = exposure = 0.0
+        for x in shown[:20000]:
+            below, t = below_threshold(float(x), q, tau)
+            hits += below
+            exposure += t
+        assert hits / exposure == pytest.approx(eps, abs=0.02)
+
+
+def test_contamination_estimate_starts_at_the_prior_and_learns():
+    p = StrategyParams(contamination_eps0=0.05, contamination_prior_n=10)
+    m = OpponentModel(p)
+    assert m.contamination == pytest.approx(0.05)
+    for _ in range(200):  # every shown raise far below the threshold
+        m.observe_contamination(True, 0.6)
+    assert m.contamination > 0.8
+    m2 = OpponentModel(p)
+    for _ in range(200):  # value raises only
+        m2.observe_contamination(False, 0.6)
+    assert m2.contamination < 0.01
+
+
+def _raise_event(aggressive: bool) -> ActionEvent:
+    return ActionEvent(street=3, kind="raise" if aggressive else "call", facing=10, pot_before=30,
+                       to=30 if aggressive else 0)
+
+
+def test_raise_rate_by_card_state_is_shrunk_to_the_pooled_rate():
+    off = OpponentModel(StrategyParams())
+    on = OpponentModel(StrategyParams(raise_by_card_state=True, raise_state_prior=10))
+    for m in (off, on):
+        for i in range(100):
+            m.card_state = "lost" if i % 2 else "won"
+            # raises every bet after losing the card, never after winning it
+            m.observe_action(_raise_event(m.card_state == "lost"), first_preflop_sb=False)
+    pooled = off.rate("raise_vs_bet")
+    on.card_state, off.card_state = "lost", "lost"
+    assert off.raise_rate() == pooled  # flag off: pooled, whatever the state
+    assert on.raise_rate() == pytest.approx((10 * pooled + 50) / (10 + 50))
+    on.card_state = None  # preflop / no auction yet
+    assert on.raise_rate() == pooled
+    on.end_hand()
+    assert on.card_state is None

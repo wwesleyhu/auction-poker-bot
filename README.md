@@ -10,7 +10,7 @@ reproduced and checked.
 **In short.** The bot uses simulation to estimate what the extra card is worth. During each match it
 learns how its opponent bids, bets and folds, and it picks the bids and bet sizes with the highest
 expected chips against that opponent. On the official engine it beats GTO Wizard AI's open-source
-entry to the 2024 event by **658 big blinds per 100 hands**, winning all 20 fresh matches.
+entry to the 2024 event by **577 big blinds per 100 hands**, winning all 20 fresh matches.
 That rate, bb/100, is chips won per hand in units of the 2-chip big blind, times 100. Each match is
 1000 hands. The win comes from exploiting that opponent, not from playing near-optimally; see
 [Limitations](#limitations).
@@ -19,7 +19,7 @@ That rate, bb/100, is chips won per hand in units of the 2-chip big blind, times
 
 | Opponent | Our bot | Result |
 |---|---|---|
-| [GTO Wizard AI's open-source 2024 bot](https://github.com/gtowizard-ai/mitpoker-2024) (the event sponsor's entry, a depth-limited subgame solver), official engine | **+658 bb/100** | 95% CI [+557, +759]; all-in adjusted +675 [+605, +745]; 20 fresh 1000-hand matches, **20 of 20 won**; 0 timeouts |
+| [GTO Wizard AI's open-source 2024 bot](https://github.com/gtowizard-ai/mitpoker-2024) (the event sponsor's entry, a depth-limited subgame solver), official engine | **+577 bb/100** | 95% CI [+468, +686]; all-in adjusted +597 [+532, +662]; 20 fresh 1000-hand matches, **20 of 20 won**; 0 timeouts. The previous version (v1) scored +669 [+597, +741] in the same run; replayed on the same spots, the two make the same choices 95–96% of the time and the difference in their decisions is worth −0.1 [−2.0, +1.7] bb/100, so the gap is deal luck ([details](docs/adversarial-evaluation.md#76-results-of-the-v3-runs-2026-12-11)) |
 | 6 held-out rule-based bots (not used for tuning) | +3823 bb/100 | 95% CI [+3748, +3897]; 8 duplicate 1000-hand matches per bot; 0 illegal actions |
 
 The first full version lost to GTO Wizard (−250 bb/100 [−396, −103]). A full-information diagnosis
@@ -63,6 +63,13 @@ Appendix A of that document lists every place the code departs from it, with the
   (after Ganzfried & Sandholm's safe exploitation). A two-window z-test detects strategy changes.
 - **Clock.** Rollout budgets scale with the time left per hand, with a feedback controller on
   measured time. Preflop decisions are table lookups.
+- **Adjustments from testing against adaptive opponents (final v3).** A calibrated anti-push trigger
+  (cap the bid only when prices above break-even exceed the bid model's forecast by a significant
+  margin), and a raise model that allows raises unrelated to hand strength (Huber's ε-contamination,
+  ε learned from showdowns). Measured against the previous version on fresh seeds: +62 [+44, +80]
+  bb/100 over the 12 local bots and +162 [+106, +218] over 8 adaptive ones, with no significant loss
+  to any single opponent. A third change (raise rates by auction outcome) measured as no gain and was
+  removed. See [docs/adversarial-evaluation.md](docs/adversarial-evaluation.md) §5–§7.
 
 ## Results
 
@@ -85,7 +92,7 @@ identical decks, so card luck cancels in the difference. Full table: [results/ab
 
 Against these local bots only the best-response bid (A4) clearly pays. A2, A3 and A5 cost a little.
 The local bots call down or bid badly, so they don't exercise the components aimed at a strong
-opponent. Against GTO Wizard the same bot wins +658 bb/100.
+opponent. Against GTO Wizard the same bot (v1) won +658 bb/100.
 
 The lead lock (A8 with lock on) stops playing once the lead can't be lost to the blinds. It turns
 +3823 bb/100 into +27 but wins every duplicate match (96 of 96). The 2024 scoring rule isn't
@@ -104,6 +111,52 @@ published, so the submitted bot has it off.
 | Equity speed and accuracy | 6.0–7.4 million rollouts/s on one core (numba); estimates within 0.7 SE of exact enumeration on three reference spots (e.g. AA vs. KK 0.8127 vs. exact 0.81255) | [bench_equity.csv](results/bench_equity.csv) |
 
 ![Bids vs. the value of the card](results/auction_bids.png)
+
+### Against opponents that adapt
+
+Every opponent above plays a fixed strategy. Eight test bots were written to learn *during* the match
+and attack specific parts of the bot ([design](docs/adaptive-opponents-tdd.md), [full
+evaluation](docs/adversarial-evaluation.md)). They were never used for tuning:
+- the **sniper** predicts our bid from public features of the hand and bids a sensible price for the card;
+- the **pusher** bids just under our predicted bid, so we pay more for the card;
+- **counter_cbet** learns how often we fold to raises after we bet, and bluff-raises when that pays;
+- the **switchers** change style at random times;
+- the **mirror** copies our betting frequencies;
+- **exp3_meta** is a bandit that picks among five of these styles.
+
+Before trusting a result against one of them, each bot had to show its attack works against a simple
+target: for example, the sniper's bid prediction earns +129 ± 36 bb/100 over the same bot without it.
+
+| Opponent | final v3, bb/100 (10 duplicate matches, 95% CI) |
+|---|---|
+| sniper | −2 [−82, +78] |
+| pusher | +223 [+123, +323] |
+| counter_cbet | +419 [+335, +502] |
+| mirror | +1916 [+1792, +2040] |
+| exp3_meta | +763 [+602, +923] |
+| switchers (bet / bid / all) | +2775 / +2065 / +3368 |
+
+What this found, and what was changed:
+- **Two components had to be fixed, and each was fixed under rules written down before any result
+  was known.** The test predictions were hashed before each run. Each component was tested on its own
+  against the previous version, then the result was confirmed on seeds it wasn't selected on.
+  - **The anti-push cap.** Its trigger stopped updating in stretches where we never won the card, so
+    it kept capping long after the reason was gone. It is now a calibration test (after Dawid 1982).
+  - **The raise model.** It treated a random-hand raise as nearly impossible, so the more an opponent
+    bluff-raised, the more we folded. It now allows a share ε of raises unrelated to hand strength
+    (Huber's ε-contamination, ε learned from showdowns).
+  - Together: **+162 [+106, +218] bb/100 against the adaptive set and +62 [+44, +80] against the
+    fixed bots**, on fresh seeds, with no significant loss to any single opponent.
+- **The sniper is the bot's weak spot.** Against a bidder that predicts our bid and values the card
+  sensibly, the bot is about break-even. The bandit drifts toward the sniper style when it keeps
+  its weights over a 25-match series.
+- **Iterated best response** ([results/ibr.md](results/ibr.md)): over a grid of card-valuation (μ) and
+  exploit-weight settings, no challenger beats the submitted setting (μ = 4.2) by more than noise
+  (+17 bb/100). Settings that overbid for the card (μ 7.5–14) are beaten by +88 to +351, so the
+  chosen setting is on the safe side. The best response keeps cycling, as expected in a game like this.
+- **exp3_meta is weaker than designed.** Its block reward is clipped at ±20 chips per hand, and
+  against us half of its blocks hit that bound, so they tell it little about which style is working.
+  +763 likely overstates how we'd do against a well-calibrated learner.
 
 ## What didn't work
 
@@ -183,9 +236,10 @@ all adjusted. μ = 4.2 was selected.
 
 ## Next steps
 
-1. **"We won the card, we folded" (−113 bb/100).** With smaller bets, GTO Wizard now raises some of
-   them and we fold. Check the defence against raises over our own bets on the replay
-   (`experiments/replay_official.py`).
+1. **"We won the card, we folded" (−110 bb/100 for v3, −117 for v1).** With smaller bets, GTO Wizard
+   raises some of them and we fold. v3's raise model fixed a fold drift against an adaptive bot that
+   raises with random hands, but GTO Wizard's raises are value-ordered, so against it v3 folds almost
+   exactly as v1 did. What remains is our equity estimate running 0.06 low when facing a bet after winning the card.
 2. **High-card bets are only break-even against GTO Wizard** (−4 bb/100, against −89 checked down).
    That is already a large gain, but checking more of the weakest hands may add a little.
 3. **Revisit A3 and change detection locally.** Both cost chips against the local bots (A3 −36/−26,
@@ -200,9 +254,12 @@ all adjusted. μ = 4.2 was selected.
   import-graph test enforces it.
 - **Duplicate deals.** Every deck is played from both seats, which cancels most of the card luck in
   comparisons.
-- **Tests:** 149 fast tests, plus two slow ones (both pass): 100 matches × 1000 hands against a random
-  bot with the clock enforced (no crashes, no illegal actions, no timeouts), and a fixed-seed regression
-  match against A0.
+- **Tests:** 210 fast tests, plus 15 slow ones: 100 matches × 1000 hands against a random
+  bot with the clock enforced (no crashes, no illegal actions, no timeouts), a fixed-seed regression
+  match against A0, and the adaptive opponents' sanity tests
+  ([docs/adaptive-opponents-tdd.md](docs/adaptive-opponents-tdd.md) §10). One of those, the EXP3
+  criterion as first written, is kept as a documented expected failure
+  ([why](docs/adversarial-evaluation.md#82-the-four-failing-slow-tests-diagnosis-and-revised-controls)).
 
 ## Layout
 
@@ -213,7 +270,9 @@ src/apbot/
 ├── strategy/    value_of_info + bidding (auction), preflop, betting, clock, match (lead lock),
 │                params (ablation flags + parameters), bot (the pipeline)
 ├── opponents/   range (Bayes over 1326 combos), model (Beta stats, Kaplan-Meier bids, λ),
-│                tracker (opponent actions from views), baselines
+│                tracker (opponent actions from views), baselines,
+│                adaptive/ (opponents that learn during a match: sniper, pusher, counter_cbet,
+│                switcher, mirror, exp3_meta; docs/adaptive-opponents-tdd.md)
 ├── engine/      holdem_auction (rules port), match (local runner), mit_adapter (official engine)
 ├── logs/        hand_log (JSONL per hand)
 ├── tournament.py, stats.py, registry.py
@@ -221,12 +280,20 @@ bots/            mit_player.py: entry point the official engine runs
 experiments/     tune, ablation, run_tournament, plot_auction, leak_test, lambda_over_time,
                  record_regression, bench_equity, official_benchmark, decompose_official,
                  official_logs (log parser, exact equity, all-in adjustment), diagnose_official,
-                 replay_official (replays logged matches through the bot), ...
+                 replay_official (replays logged matches through the bot), adversarial (stress
+                 test vs. the adaptive opponents), adversarial_deep, candidates (each change vs.
+                 the previous final, with the rollback rule), freeze_final (versioned freeze
+                 records), paired_replay_official (two bots on the same official spots), ibr
+                 (iterated best response), ...
 scripts/         fetch_references.sh, build_mit_bot.sh, build_gtowizard.sh
-docs/            system-design.md, auction-pokerbot-strategy-tdd.md, gtowizard-diagnostics.md
-tests/           pytest suite (149 fast, 2 slow)
-results/         every table and figure in this README; official_gamelogs.tar.gz holds the 80 official
-                 game logs behind the GTO Wizard numbers; v1_ ... v5_ are earlier runs
+docs/            system-design.md, auction-pokerbot-strategy-tdd.md, gtowizard-diagnostics.md,
+                 adaptive-opponents-tdd.md, adversarial-evaluation.md
+tests/           pytest suite (210 fast, 15 slow)
+results/         every table and figure in this README; official_gamelogs.tar.gz holds the 100 official
+                 game logs behind the GTO Wizard numbers (60 report matches: final, final-v1 and A0,
+                 20 each; 40 mu-tuning matches); v1_ ... v5_ are earlier runs; frozen/ holds the
+                 freeze records of final v1-v3; archive/final_v1/ holds v1's adversarial and
+                 official results
 ```
 
 ## How to run
@@ -240,8 +307,9 @@ scripted for macOS only and needs the Xcode Command Line Tools (`xcode-select --
 ```bash
 uv sync --extra reference              # eval7 is needed for the official engine and conformance tests
 ./scripts/fetch_references.sh          # official engine and GTO Wizard bot, pinned commits -> external/
-APBOT_STRICT=1 uv run pytest -m "not slow"         # 149 tests, about 35 s
-uv run pytest -m slow                  # optional: 100 clocked matches + a regression match, about 6 min
+APBOT_STRICT=1 uv run pytest -m "not slow"         # 210 tests, about 45 s
+uv run pytest -m slow                  # optional: clocked matches, a regression match and the adaptive
+                                       # opponents' sanity tests, about 8 min
 ```
 
 **2. Watch the bot play (about 10 seconds).** One duplicate match, 1000 hands from each seat,
@@ -271,10 +339,15 @@ uv run python experiments/run_all.py   # local tuning, ablation, tournament, fig
 
 ./scripts/build_gtowizard.sh           # macOS: cmake/ninja via uv, Boost built from source (no Homebrew)
 uv run python experiments/official_benchmark.py tune      # choose mu on 40 tuning matches (about 10 min)
-uv run python experiments/official_benchmark.py report    # 40 fresh matches for the headline (about 9 min)
+uv run python experiments/official_benchmark.py report --bots final final-v1 A0   # 60 fresh matches (about 14 min)
 uv run python experiments/decompose_official.py report
 uv run python experiments/diagnose_official.py report     # full-information tables (gtowizard-diagnostics.md)
 uv run python experiments/replay_official.py report       # the bot's own estimates at every decision
+uv run python experiments/paired_replay_official.py       # final vs. final-v1 on the same spots (about 2 min)
+
+uv run python experiments/adversarial.py              # final vs. the adaptive opponents (about 30 min)
+uv run python experiments/candidates.py               # each design option vs. final v1 (about 70 min)
+uv run python experiments/ibr.py                      # iterated best response (about 70 min)
 ```
 
 The official engine deals from an unseeded shuffle, so a rerun of step 4 gives new deals and a

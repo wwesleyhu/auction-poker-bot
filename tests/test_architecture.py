@@ -41,6 +41,23 @@ def test_layering(layer):
     assert not bad, "\n".join(bad)
 
 
+ADAPTIVE_FORBIDDEN = ("apbot.engine", "apbot.strategy", "apbot.opponents.model", "apbot.registry",
+                      "apbot.tournament")
+
+
+def test_adaptive_opponents_are_independent_of_final():
+    """docs/adaptive-opponents-tdd.md §3, §10: the adversaries must not reuse the strategy code or the
+    opponent model (they would share final's blind spots) and must not see the engine. They may use
+    eval (verified against exact enumeration) and opponents.tracker (verified against the true log)."""
+    bad = []
+    for f in (PKG / "opponents" / "adaptive").rglob("*.py"):
+        for mod in imports(f):
+            if mod.startswith(ADAPTIVE_FORBIDDEN):
+                bad.append(f"{f.relative_to(PKG)} imports {mod}")
+    assert not bad, "\n".join(bad)
+    assert (PKG / "opponents" / "adaptive" / "features.py").exists()
+
+
 def test_round_view_has_no_opponent_cards():
     from apbot.core.types import RoundView
 
