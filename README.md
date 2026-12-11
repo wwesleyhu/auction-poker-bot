@@ -20,7 +20,8 @@ That rate, bb/100, is chips won per hand in units of the 2-chip big blind, times
 | Opponent | Our bot | Result |
 |---|---|---|
 | [GTO Wizard AI's open-source 2024 bot](https://github.com/gtowizard-ai/mitpoker-2024) (the event sponsor's entry, a depth-limited subgame solver), official engine | **+577 bb/100** | 95% CI [+468, +686]; all-in adjusted +597 [+532, +662]; 20 fresh 1000-hand matches, **20 of 20 won**; 0 timeouts. The previous version (v1) scored +669 [+597, +741] in the same run; replayed on the same spots, the two make the same choices 95–96% of the time and the difference in their decisions is worth −0.1 [−2.0, +1.7] bb/100, so the gap is deal luck ([details](docs/adversarial-evaluation.md#76-results-of-the-v3-runs-2026-12-11)) |
-| 6 held-out rule-based bots (not used for tuning) | +3823 bb/100 | 95% CI [+3748, +3897]; 8 duplicate 1000-hand matches per bot; 0 illegal actions |
+| 6 held-out rule-based bots (not used for tuning) | +3823 bb/100 | 95% CI [+3748, +3897]; 8 duplicate 1000-hand matches per bot; 0 illegal actions. Measured on v1; on fresh seeds v3 scores +62 [+44, +80] above v1 over all 12 local bots |
+| 8 adaptive test bots that learn during the match (never used for tuning) | 7 of 8 beaten | Break-even against the sniper (−2 [−82, +78]); +223 to +3368 against the rest; [details below](#against-opponents-that-adapt) |
 
 The first full version lost to GTO Wizard (−250 bb/100 [−396, −103]). A full-information diagnosis
 of those games ([docs/gtowizard-diagnostics.md](docs/gtowizard-diagnostics.md)) traced the loss to one
@@ -92,7 +93,8 @@ identical decks, so card luck cancels in the difference. Full table: [results/ab
 
 Against these local bots only the best-response bid (A4) clearly pays. A2, A3 and A5 cost a little.
 The local bots call down or bid badly, so they don't exercise the components aimed at a strong
-opponent. Against GTO Wizard the same bot (v1) won +658 bb/100.
+opponent. The ablation was run on v1, before the v3 changes (they are options of the same pipeline,
+measured separately [below](#against-opponents-that-adapt)). Against GTO Wizard, v1 won +658 bb/100.
 
 The lead lock (A8 with lock on) stops playing once the lead can't be lost to the blinds. It turns
 +3823 bb/100 into +27 but wins every duplicate match (96 of 96). The 2024 scoring rule isn't
@@ -107,7 +109,7 @@ published, so the submitted bot has it off.
 | Win rates between all bots | final vs. A0 head-to-head: +215 [+122, +307]. final beats bots that bid badly far harder than A0 does (maniac +6007 vs. +2664; fixed20 +6638 vs. +1999) | [win_matrix.md](results/win_matrix.md) |
 | How much do duplicate deals help? | The per-deck CI is a median 1.32× narrower than a naive CI. The bots adapt within a match, so hands aren't independent: CIs are computed over matches, which are a median 1.12× wider than per-deck | [ablation.csv](results/ablation.csv) |
 | Does luck dominate an official 20-match result? | Partly. Scoring each called flop/turn all-in at its exact expectation halves the CI. Before the fixes it moved the result from −250 to −106 | [gtowizard-diagnostics.md](docs/gtowizard-diagnostics.md) §1 |
-| Clock | Uses 4.5–16.5 s of the 30 s bank per 1000-hand match on an idle machine; no timeouts in any official match (240 across three runs) | `tests/test_bot.py`, `results/official_*.md` |
+| Clock | Uses 4.5–16.5 s of the 30 s bank per 1000-hand match on an idle machine; no timeouts in any official match (300 across four runs) | `tests/test_bot.py`, `results/official_*.md` |
 | Equity speed and accuracy | 6.0–7.4 million rollouts/s on one core (numba); estimates within 0.7 SE of exact enumeration on three reference spots (e.g. AA vs. KK 0.8127 vs. exact 0.81255) | [bench_equity.csv](results/bench_equity.csv) |
 
 ![Bids vs. the value of the card](results/auction_bids.png)
@@ -117,7 +119,8 @@ published, so the submitted bot has it off.
 Every opponent above plays a fixed strategy. Eight test bots were written to learn *during* the match
 and attack specific parts of the bot ([design](docs/adaptive-opponents-tdd.md), [full
 evaluation](docs/adversarial-evaluation.md)). They were never used for tuning:
-- the **sniper** predicts our bid from public features of the hand and bids a sensible price for the card;
+- the **sniper** tries to predict our bid from public features of the hand, and bids a sensible price
+  for the card (μ = 1.8 times its break-even bid, GTO Wizard's multiplier);
 - the **pusher** bids just under our predicted bid, so we pay more for the card;
 - **counter_cbet** learns how often we fold to raises after we bet, and bluff-raises when that pays;
 - the **switchers** change style at random times;
@@ -125,7 +128,8 @@ evaluation](docs/adversarial-evaluation.md)). They were never used for tuning:
 - **exp3_meta** is a bandit that picks among five of these styles.
 
 Before trusting a result against one of them, each bot had to show its attack works against a simple
-target: for example, the sniper's bid prediction earns +129 ± 36 bb/100 over the same bot without it.
+target. For example, against a bot that always bids half the pot, the sniper's bid prediction earns
++129 ± 36 bb/100 over the same bot without it.
 
 | Opponent | final v3, bb/100 (10 duplicate matches, 95% CI) |
 |---|---|
@@ -147,8 +151,12 @@ What this found, and what was changed:
     (Huber's ε-contamination, ε learned from showdowns).
   - Together: **+162 [+106, +218] bb/100 against the adaptive set and +62 [+44, +80] against the
     fixed bots**, on fresh seeds, with no significant loss to any single opponent.
-- **The sniper is the bot's weak spot.** Against a bidder that predicts our bid and values the card
-  sensibly, the bot is about break-even. The bandit drifts toward the sniper style when it keeps
+- **The sniper is the bot's weak spot.** The bot is about break-even against it (−2 here, −47
+  [−127, +33] on fresh seeds). The sniper can't predict our bids (out-of-sample R² −0.09); it simply
+  bids close to the card's value, which removes the edge we get from opponents who underbid: we win
+  57% of the cards instead of 95%, at 2.2× the pot instead of 1.15×. It isn't a strong bot in general
+  (it ties or trails `made_hand` against fixed opponents). The fixes tried each lose about as much
+  elsewhere, so it is left as a known limit. The bandit drifts toward the sniper style when it keeps
   its weights over a 25-match series.
 - **Iterated best response** ([results/ibr.md](results/ibr.md)): over a grid of card-valuation (μ) and
   exploit-weight settings, no challenger beats the submitted setting (μ = 4.2) by more than noise
@@ -189,7 +197,7 @@ defects, in order of cost ([docs/gtowizard-diagnostics.md](docs/gtowizard-diagno
 | Observed folds were bucketed by bet / (pot including the bet), queries by bet / pot. A 15× shove was stored as 0.94× and a pot bet as 0.5×, so pot bets were priced with shove fold rates | Wrong fold rate for every sized bet | One definition (bet / pot before the bet), plus an overbet bucket above 2× pot |
 | Fold rates ignored the opponent's revealed bid. GTO Wizard bids less with made hands, so its call rate runs from 52% in its lowest-bid quartile down to 4% in its highest | −184 bb/100 in the lowest quartile | Fold rates per bid tercile, shrunk to the pooled rate, used only when a G-test says they differ |
 
-| vs. GTO Wizard, 20 fresh report matches each | Before | After |
+| vs. GTO Wizard, 20 fresh report matches each (v1) | Before | After |
 |---|---|---|
 | final, bb/100 | −250 [−396, −103] | **+658 [+557, +759]** |
 | final, all-in adjusted | −106 [−177, −35] | +675 [+605, +745] |
@@ -207,7 +215,8 @@ that fix (while the overbet bucket was still unlearned) measured +485 [+418, +55
 archived:
 - [results/v4_before_gtowizard_fixes/](results/v4_before_gtowizard_fixes/): before the fixes, including its 80 official game logs;
 - [results/v5_bump_fix_overbet_unlearned/](results/v5_bump_fix_overbet_unlearned/): the intermediate run (summaries only);
-- `results/`: current, including its 80 official game logs.
+- [results/archive/final_v1/](results/archive/final_v1/): v1's adversarial results and its 40 report game logs;
+- `results/`: current (v3), including its 100 official game logs.
 
 A new held-out baseline, `made_hand`, now covers this class of opponent locally. It calls by
 relative made-hand strength and bids lower with a strong hand. A8-nolock beats it by +313.
@@ -227,8 +236,18 @@ all adjusted. μ = 4.2 was selected.
   built it in about five days, and they say its leaf-value heuristic "could never achieve superhuman
   performance" ([their README](https://github.com/gtowizard-ai/mitpoker-2024)).
 - **The edge is exploitation.** GTO Wizard's bot resets its ranges every hand and doesn't learn
-  across hands, so a bot that learns its tendencies over 1000 hands is well placed. Against an
-  opponent that adapts, the edge would be smaller.
+  across hands, so a bot that learns its tendencies over 1000 hands is well placed. The adaptive test
+  bots show the edge shrinks against opponents that adapt: to about zero against a bidder that values
+  the card soundly.
+- **The adaptive opponents are our own.** They were written for this project, aimed at weaknesses we
+  already suspected, and two have known flaws: exp3_meta's clipped reward, and a sniper whose bids run
+  about twice what its rule implies (unexplained; [doc §8.4](docs/adversarial-evaluation.md#84-why-the-sniper-is-hard-to-beat-read-from-stored-data-no-new-runs)).
+  They test robustness; they are not independent opponents.
+- **Official results carry deal luck.** The official engine deals unseeded, so its matches aren't
+  duplicate. v3 and v1 scored +577 and +669 in the same run while playing nearly identical decisions,
+  which shows how far deals alone move a 20-match mean.
+- **Reruns aren't bit-identical.** The time manager reads the clock, so rollout counts, and therefore
+  results on the same seeds, vary by tens of bb/100. The confidence intervals cover this.
 - **These win rates aren't comparable to human poker win rates.** These are bot-vs-bot results in a
   different game, with 200-big-blind stacks reset every hand.
 - **The local opponents are rule-based and weak.** The local +3823 mainly shows the bot plays legally
@@ -236,15 +255,22 @@ all adjusted. μ = 4.2 was selected.
 
 ## Next steps
 
-1. **"We won the card, we folded" (−110 bb/100 for v3, −117 for v1).** With smaller bets, GTO Wizard
-   raises some of them and we fold. v3's raise model fixed a fold drift against an adaptive bot that
-   raises with random hands, but GTO Wizard's raises are value-ordered, so against it v3 folds almost
-   exactly as v1 did. What remains is our equity estimate running 0.06 low when facing a bet after winning the card.
+1. **"We won the card, we folded" (−110 bb/100 for v3, −117 for v1, in the same official run).** With
+   smaller bets, GTO Wizard raises some of them and we fold. v3's raise model fixed a fold drift against
+   an adaptive bot that raises with random hands, but GTO Wizard's raises are value-ordered, so against
+   it v3 folds almost exactly as v1 did. What remains is our equity estimate running 0.06 low when
+   facing a bet after winning the card.
 2. **High-card bets are only break-even against GTO Wizard** (−4 bb/100, against −89 checked down).
    That is already a large gain, but checking more of the weakest hands may add a little.
-3. **Revisit A3 and change detection locally.** Both cost chips against the local bots (A3 −36/−26,
-   change detection −106 after a switch). A3's c-bet rule needs an opponent that punishes it before it
-   can be judged.
+3. **Read the opponent's bid as information about its hand.** Against the sniper, the cards we win
+   cheaply are its weak-interest hands and lose chips. The current check for whether bids carry
+   information learns only from showdowns, a biased sample, and reads nothing even against the
+   sniper; it needs a different signal before a per-opponent card valuation can be built.
+4. **A fresh exp3_meta with an unclipped reward** (M = 60 chips per hand), added to the adaptive set
+   and reported separately, as the design doc's protocol prescribes for a found weakness.
+5. **Revisit A3 and change detection.** A3 (betting by who won the card) costs chips against the local
+   bots (−36/−26) and the adaptive ones (−45); change detection costs −106 after a switch. A3's c-bet
+   rule needs an opponent that punishes it before it can be judged.
 
 ## Engineering
 

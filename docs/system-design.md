@@ -257,5 +257,5 @@ Every module is implemented; `APBOT_STRICT=1 uv run pytest` runs with no skips.
    +222 bb/100 all-in adjusted, μ = 4.2 to 14 give +515 to +601; μ = 4.2 is used (`results/official_tune.md`).
 2. *Does our bid leak our hand?* No: a logistic regression predicts our flop category from our bid no better than the
    base rate, with or without noise (`results/leak_test.md`).
-3. *Clock:* zero timeouts in 240 official matches (three runs of 80); locally the final bot uses 4.5–16.5 s of the 30 s bank per match on
+3. *Clock:* zero timeouts in 300 official matches (three runs of 80, then the 60-match v3 run); locally the final bot uses 4.5–16.5 s of the 30 s bank per match on
    an idle machine.
